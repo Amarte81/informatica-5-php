@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M8 — Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M8</span>
+    <span class="brand-text">
+      <span class="brand-title">Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 8 · Difesa dell'Applicazione</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/08_M8_Sicurezza_Web_e_2FA/M8_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M8 · SPINA DORSALE</span>
+      <span class="meta">Unità 8 · Difesa dell'Applicazione &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Applica le 5 difese essenziali per blindare <em>Catalogo &amp; Ordini</em>: Prepared Statements, escape XSS, token CSRF, hash password e 2FA OTP.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> l'autenticazione a 2 fattori (2FA) con codici OTP monouso blocca oltre il 99% degli attacchi automatici di accesso con credenziali rubate.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M5, M7</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP, DevTools, <code>codice/login.php</code> e <code>codice/config/db.php</code></p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">PRIMA e DOPO: MD5 e form scoperti vs password_hash e CSRF</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Mappa delle 5 minacce Web e difese PHP 8</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Schema SVG: flusso completo Autenticazione 2FA (OTP)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M8 · Slide 2 di 6</span>
+      <span class="meta">Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — `md5()` e POST senza CSRF</h2>
+        <pre><code>$hash = md5($password); // Violabile in secondi!
+// Nessun token CSRF nel form di eliminazione:
+// un sito esterno può inviare POST nascosti.</code></pre>
+        <p class="small-note"><code>md5()</code> e <code>sha1()</code> non hanno salt né costo computazionale.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — `password_hash()` + Token CSRF</h2>
+        <pre><code>$hash = password_hash($pwd, PASSWORD_DEFAULT);
+if (password_verify($inserita, $hash)) { ... }
+
+$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+$ok = hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '');</code></pre>
+        <p class="small-note">Hash lento con salt casuale e confronto in tempo costante.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MAPPA 5 DIFESE -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M8 · Slide 3 di 6</span>
+      <span class="meta">Le 5 difese obbligatorie in Seconda Prova</span>
+    </div>
+    <h1 class="slide-title">Mappa rapida: Minaccia → Difesa in PHP 8</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🛡️ Tabella delle 5 difese</h2>
+        <table class="clean-table">
+          <thead><tr><th>Minaccia</th><th>Difesa PHP 8</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SQL Injection</strong></td><td>Prepared Statements (PDO / MySQLi)</td></tr>
+            <tr><td><strong>XSS</strong></td><td><code>htmlspecialchars($s, ENT_QUOTES, 'UTF-8')</code></td></tr>
+            <tr><td><strong>CSRF</strong></td><td>Token <code>random_bytes(32)</code> + <code>hash_equals()</code></td></tr>
+            <tr><td><strong>Password leak</strong></td><td><code>password_hash()</code> / <code>password_verify()</code> + HTTPS</td></tr>
+            <tr><td><strong>Abuso privilegi</strong></td><td>RBAC + <code>exit;</code> + <code>Log_Accessi</code> + 2FA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔎 Regole critiche da ricordare</h2>
+        <ul>
+          <li><strong>Mai <code>rand()</code> per sicurezza:</strong> usa sempre <code>random_int()</code> o <code>random_bytes()</code>.</li>
+          <li><strong>Colonna password:</strong> almeno <code>VARCHAR(255)</code> per futuri algoritmi.</li>
+          <li><strong>Mai confrontare 2 hash con <code>===</code>:</strong> usa <code>password_verify()</code>.</li>
+          <li><strong>Audit:</strong> registra login e operazioni critiche nella tabella <code>Log_Accessi</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CHART SVG FLUSSO 2FA OTP -->
+  <section class="slide" data-index="3" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M8 · Slide 4 di 6</span>
+      <span class="meta">Flusso server-side 2FA in codice/login.php</span>
+    </div>
+    <h1 class="slide-title">I 3 passi lato server dell'Autenticazione a 2 Fattori (2FA)</h1>
+    <div class="single-col-wide">
+      <p class="small-note">OTP a 6 cifre con <code>random_int()</code>, salvato come hash e azzerato dopo l'uso.</p>
+      <svg viewBox="0 0 880 255" role="img" aria-label="Flusso 2FA OTP in 3 passi" style="width:100%;height:auto;max-height:350px">
+        <defs>
+          <marker id="arr2fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+          </marker>
+        </defs>
+        <rect x="20" y="25" width="245" height="195" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="142" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="700" fill="#0c4a6e">1. PASSWORD</text>
+        <text x="142" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">password_verify()</text>
+        <text x="142" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#0369a1">attesa_2fa = id</text>
+        <text x="142" y="190" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#b45309">Stato provvisorio</text>
+
+        <rect x="317" y="25" width="246" height="195" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="440" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="700" fill="#78350f">2. OTP</text>
+        <text x="440" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">random_int()</text>
+        <text x="440" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#78350f">otp_hash (DB)</text>
+        <text x="440" y="190" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" fill="#78350f">Scade in 5 min</text>
+
+        <rect x="615" y="25" width="245" height="195" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+        <text x="737" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="700" fill="#064e3b">3. ACCESSO</text>
+        <text x="737" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#064e3b">otp_hash = NULL</text>
+        <text x="737" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#064e3b">regenerate_id()</text>
+        <text x="737" y="190" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12.5" font-weight="700" fill="#047857">Sessione attiva</text>
+
+        <line x1="267" y1="122" x2="312" y2="122" stroke="#0369a1" stroke-width="3" marker-end="url(#arr2fa)"/>
+        <line x1="565" y1="122" x2="610" y2="122" stroke="#0369a1" stroke-width="3" marker-end="url(#arr2fa)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M8 · Slide 5 di 6</span>
+      <span class="meta">Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: diagnosi vulnerabilità e difese</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta (es. XSS, SQLi, CSRF)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M8 · Slide 6 di 6</span>
+      <span class="meta">Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M8</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Distinguo SQLi, XSS e CSRF e applico la difesa corretta in PHP 8.</li>
+          <li><span class="chk">☐</span> Salvo password solo con <code>password_hash()</code> e le verifico con <code>password_verify()</code>.</li>
+          <li><span class="chk">☐</span> Proteggo i form POST con token CSRF confrontato via <code>hash_equals()</code>.</li>
+          <li><span class="chk">☐</span> So descrivere i 3 passi server-side di un OTP 2FA con invalidazione immediata.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M9</h2>
+        <p>Nel modulo <strong>M9</strong> costruirai l'endpoint <strong>API REST JSON</strong> (<code>codice/api_prodotti.php</code>) e lo consumerai in modo asincrono dal browser con <strong><code>fetch()</code></strong>.</p>
+        <p class="small-note">Apri <strong>📄 Dispensa (.md)</strong> per il laboratorio di audit sicurezza.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../07_M7_Database_PDO_MySQLi_CRUD/M7_LIM.html">← M7 · PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../09_M9_JSON_API_REST_e_Fetch/M9_LIM.html">M9 · Scambio Dati Moderno: JSON, API REST con PHP e Fetch →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base', current = null, lastKey = '';
+  const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+    });
+  });
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+    const ok = typeof current.expected === 'function' ? current.expected(raw) : raw.toLowerCase() === String(current.expected).toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const threats = [
+      { snippet: 'echo "Ciao " . $_GET[\'nome\'];', ans: 'XSS', why: 'Stampa HTML non filtrata permette di eseguire script nel browser.' },
+      { snippet: '$pdo->query("DELETE FROM Prodotti WHERE id=" . $_POST[\'id\']);', ans: 'SQLi', why: 'Concatenazione diretta nella query SQL apre a SQL Injection.' },
+      { snippet: 'Form POST di eliminazione privo di campo nascosto token verificato in sessione', ans: 'CSRF', why: 'Un sito terzo può far inviare il POST al browser dell’admin autenticato.' }
+    ];
+    const t = threats[rnd(0, threats.length - 1)];
+    return {
+      questionHtml: `Quale vulnerabilità introduce questo caso?<br><code>${t.snippet}</code><br>(Scrivi <code>SQLi</code>, <code>XSS</code> o <code>CSRF</code>)`,
+      hintHtml: `Osserva dove finisce l'input: nella query SQL (SQLi), nell'HTML del browser (XSS) o in un POST non verificato (CSRF).`,
+      solutionHtml: `Vulnerabilità: <strong>${t.ans}</strong>.<br>${t.why}`,
+      expected: t.ans
+    };
+  }
+  if (level === 'inter') {
+    const funcs = [
+      { task: 'generare un codice OTP crittograficamente sicuro tra 100000 e 999999', ans: 'random_int', why: 'random_int() usa il generatore CSPRNG del sistema operativo.' },
+      { task: 'confrontare in tempo costante due token CSRF', ans: 'hash_equals', why: 'hash_equals() previene attacchi temporali (timing attack).' },
+      { task: 'verificare una password inserita contro l’hash salvato nel DB', ans: 'password_verify', why: 'password_verify() estrae salt e algoritmo dall’hash salvato.' },
+      { task: 'neutralizzare caratteri HTML pericolosi prima di stampare una stringa', ans: 'htmlspecialchars', why: 'htmlspecialchars(..., ENT_QUOTES, "UTF-8") converte <, >, ", \'.' }
+    ];
+    const f = funcs[rnd(0, funcs.length - 1)];
+    return {
+      questionHtml: `Quale funzione PHP 8 (solo il nome, senza parentesi) usi per <strong>${f.task}</strong>?`,
+      hintHtml: `Scegli tra le funzioni native sicure viste nella Sezione 3.`,
+      solutionHtml: `Funzione corretta: <strong><code>${f.ans}</code></strong>.<br>${f.why}`,
+      expected: f.ans
+    };
+  }
+  const minScad = rnd(3, 10);
+  const elapsed = rnd(1, 14);
+  const hashOk = rnd(0, 1) === 1;
+  const valido = hashOk && elapsed <= minScad;
+  return {
+    questionHtml: `Verifica OTP 2FA: scadenza fissata a <strong>${minScad} minuti</strong> dalla creazione. L'utente invia il codice dopo <strong>${elapsed} minuti</strong> e <code>password_verify()</code> restituisce <strong><code>${hashOk}</code></strong>.<br>L'accesso 2FA viene <code>consentito</code> o <code>negato</code>?`,
+    hintHtml: `Per accedere devono essere vere entrambe le condizioni: tempo trascorso ≤ scadenza E verifica hash uguale a true.`,
+    solutionHtml: `Scadenza: ${elapsed} min ${elapsed <= minScad ? '≤' : '>'} ${minScad} min; hash: <code>${hashOk}</code>.<br>Esito: <strong>${valido ? 'consentito' : 'negato'}</strong>.`,
+    expected: valido ? 'consentito' : 'negato'
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>

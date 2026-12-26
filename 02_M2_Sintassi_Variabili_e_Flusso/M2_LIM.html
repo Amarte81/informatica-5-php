@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M2 — Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M2</span>
+    <span class="brand-text">
+      <span class="brand-title">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 2 · Basi del Linguaggio</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/02_M2_Sintassi_Variabili_e_Flusso/M2_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M2 · SPINA DORSALE</span>
+      <span class="meta">Unità 2 · Basi del Linguaggio &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Costruisce la sintassi PHP 8 moderna con confronti stretti (<code>===</code>), operatore <code>??</code>, espressione <code>match</code> e cicli.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> l'espressione <code>match</code> di PHP 8 usa sempre il confronto stretto <code>===</code> ed elimina il 100% dei bug da <code>break</code> dimenticato tipici di <code>switch</code>.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M1</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> PC con XAMPP o <code>php -S</code>, VS Code, LIM</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: == vs === e match</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Tipi scalari, stringhe e operatori PHP 8</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Selezione e cicli nel catalogo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula e checklist finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 2 di 6</span>
+      <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Confronto debole `==`</h2>
+        <pre><code>$codice = "0";
+if ($codice == false) {
+    echo "Codice mancante!"; // BUG!
+}
+$citta = isset($_GET['citta'])
+    ? $_GET['citta'] : 'Catania';</code></pre>
+        <p class="small-note"><code>"0" == false</code> converte i tipi e diventa vero per errore.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — `===`, `??` e `match` (PHP 8+)</h2>
+        <pre><code>$codice = "0";
+if ($codice === false) {
+    echo "Codice mancante!"; // Falso
+}
+$citta = $_GET['citta'] ?? 'Catania';
+$sconto = match ($citta) {
+    'Catania', 'Palermo' =&gt; 5,
+    default =&gt; 2,
+};</code></pre>
+        <p class="small-note">Confronto stretto, codice compatto e zero <code>break</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: TIPI E OPERATORI -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 3 di 6</span>
+      <span class="meta">Tipi di dato, stringhe e operatori moderni</span>
+    </div>
+    <h1 class="slide-title">Tipi scalari, costanti e stringhe PHP 8</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📌 Tipi principali</h2>
+        <table class="clean-table">
+          <thead><tr><th>Tipo</th><th>Esempio</th><th>Nota pratica</th></tr></thead>
+          <tbody>
+            <tr><td><code>int</code></td><td><code>$qta = 18;</code></td><td><code>intdiv(7, 2)</code> → <code>3</code></td></tr>
+            <tr><td><code>float</code></td><td><code>$p = 24.90;</code></td><td><code>number_format($p, 2, ',', '.')</code></td></tr>
+            <tr><td><code>string</code></td><td><code>"Ciao $nome"</code></td><td><code>.</code> concatena due testi</td></tr>
+            <tr><td><code>bool</code></td><td><code>$ok = true;</code></td><td>Valori <code>true</code> / <code>false</code></td></tr>
+            <tr><td><code>const</code></td><td><code>const IVA = 0.22;</code></td><td>Senza <code>$</code>, MAIUSCOLO</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔍 Funzioni stringa PHP 8</h2>
+        <ul>
+          <li><strong><code>str_contains($nome, 'SSD')</code>:</strong> verifica se la sottostringa è presente.</li>
+          <li><strong><code>str_starts_with($cod, 'PRD-')</code>:</strong> controlla il prefisso.</li>
+          <li><strong><code>str_ends_with($file, '.png')</code>:</strong> controlla il suffisso.</li>
+          <li><strong><code>trim($testo)</code>:</strong> rimuove spazi inutili all'inizio e alla fine.</li>
+          <li><strong><code>$a &lt;=&gt; $b</code>:</strong> operatore spaceship (<code>-1</code>, <code>0</code>, <code>1</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SELEZIONE E CICLI -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 4 di 6</span>
+      <span class="meta">Controllo di flusso su Catalogo &amp; Ordini</span>
+    </div>
+    <h1 class="slide-title">Condizioni `if` / `match` e cicli `for` / `while`</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Calcolo spedizione e tabella quantità</h2>
+        <pre><code>const IVA = 0.22;
+$prezzo = 24.90;
+$spedizione = ($prezzo &gt;= 100.0) ? 0.0 : 6.90;
+
+for ($qta = 1; $qta &lt;= 5; $qta++) {
+    $tot = $qta * $prezzo * (1 + IVA);
+    echo "$qta pz: " . number_format($tot, 2, ',', '.') . " €\n";
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Quando usare ogni costrutto</h2>
+        <ul>
+          <li><strong><code>if / elseif / else</code>:</strong> intervalli numerici e condizioni composte (<code>&amp;&amp;</code>, <code>||</code>).</li>
+          <li><strong><code>match ($val)</code>:</strong> mappatura pulita di valori esatti verso un risultato.</li>
+          <li><strong><code>for</code>:</strong> numero di ripetizioni noto a priori.</li>
+          <li><strong><code>while</code>:</strong> ripete finché una condizione resta vera.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 5 di 6</span>
+      <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: calcoli, tipi e operatori PHP 8</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi il risultato atteso..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 6 di 6</span>
+      <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M2</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Uso <code>===</code> e <code>!==</code> al posto del confronto debole <code>==</code>.</li>
+          <li><span class="chk">☐</span> Applico <code>??</code> per gestire chiavi o valori mancanti.</li>
+          <li><span class="chk">☐</span> Scrivo espressioni <code>match</code> e cicli <code>for</code> / <code>while</code>.</li>
+          <li><span class="chk">☐</span> Ho risolto almeno un esercizio Base e uno Intermedio nel generatore.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M3</h2>
+        <p>Nel modulo <strong>M3</strong> modellerai interi elenchi di prodotti con <strong>array associativi e multidimensionali</strong> e organizzerai il codice in <strong>funzioni tipizzate PHP 8</strong>.</p>
+        <p class="small-note">Apri <strong>📄 Dispensa (.md)</strong> per il laboratorio completo a 3 livelli.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../01_M1_Architettura_Web_e_Ambiente/M1_LIM.html">← M1 · Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../03_M3_Array_e_Funzioni_PHP8/M3_LIM.html">M3 · Array Numerici, Associativi e Funzioni Moderne PHP 8 →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base';
+  let current = null;
+  let lastKey = '';
+
+  const levelLabels = {
+    base: ['Base', 'pill-base'],
+    inter: ['Intermedio', 'pill-inter'],
+    adv: ['Avanzato', 'pill-adv']
+  };
+
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl;
+    badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden');
+    solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      level = btn.dataset.level;
+      nextExercise();
+    });
+  });
+
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) {
+      fbEl.textContent = 'Inserisci una risposta prima di verificare.';
+      fbEl.className = 'ex-feedback warn';
+      return;
+    }
+    const ok = typeof current.expected === 'function'
+      ? current.expected(raw)
+      : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: prova a guardare l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const prezzo = rnd(10, 50) * 2;
+    const iva = [10, 22][rnd(0, 1)];
+    const totale = (prezzo * (1 + iva / 100)).toFixed(2);
+    return {
+      questionHtml: `In PHP 8 hai <code>$prezzo = ${prezzo};</code> e <code>const IVA = ${iva / 100};</code>.<br>Quale numero con 2 decimali (punto o virgola) produce <code>$prezzo * (1 + IVA)</code>?`,
+      hintHtml: `Moltiplica ${prezzo} per ${(1 + iva / 100).toFixed(2)}.`,
+      solutionHtml: `1) Moltiplicatore = <code>1 + ${iva / 100} = ${(1 + iva / 100).toFixed(2)}</code>.<br>2) <code>${prezzo} * ${(1 + iva / 100).toFixed(2)} = <strong>${totale}</strong></code>.`,
+      expected: (val) => Math.abs(parseFloat(val.replace(',', '.')) - parseFloat(totale)) < 0.015
+    };
+  }
+  if (level === 'inter') {
+    const a = rnd(11, 39);
+    const b = rnd(3, 6);
+    const q = Math.floor(a / b);
+    const r = a % b;
+    const askResto = rnd(0, 1) === 1;
+    const expr = askResto ? `${a} % ${b}` : `intdiv(${a}, ${b})`;
+    const ans = askResto ? r : q;
+    return {
+      questionHtml: `Quale valore intero restituisce l'espressione PHP 8 <code>${expr}</code>?`,
+      hintHtml: askResto ? `Calcola il resto della divisione intera ${a} ÷ ${b}.` : `<code>intdiv()</code> restituisce solo la parte intera del quoziente ${a} ÷ ${b}.`,
+      solutionHtml: `${a} = ${b} × ${q} + ${r}.<br>Quindi <code>intdiv(${a}, ${b}) = ${q}</code> e <code>${a} % ${b} = ${r}</code>. Risposta: <strong>${ans}</strong>.`,
+      expected: String(ans)
+    };
+  }
+  const num = rnd(1, 9);
+  const cases = [
+    { expr: `"${num}" === ${num}`, ans: 'false', why: 'Tipi diversi: string !== int.' },
+    { expr: `"${num}" == ${num}`, ans: 'true', why: 'Confronto debole converte la stringa numerica in int.' },
+    { expr: `0 === false`, ans: 'false', why: 'Confronto stretto: int !== bool.' },
+    { expr: `(${num} &lt;=&gt; ${num + 2})`, ans: '-1', why: `${num} è minore di ${num + 2}, quindi spaceship restituisce -1.` },
+    { expr: `(${num + 3} &lt;=&gt; ${num})`, ans: '1', why: `${num + 3} è maggiore di ${num}, quindi spaceship restituisce 1.` }
+  ];
+  const pick = cases[rnd(0, cases.length - 1)];
+  return {
+    questionHtml: `Valuta questa espressione PHP 8: <code>${pick.expr}</code> (scrivi <code>true</code>, <code>false</code>, <code>-1</code>, <code>0</code> o <code>1</code>).`,
+    hintHtml: `Controlla se l'operatore confronta anche il tipo (<code>===</code>) oppure ordina due valori (<code>&lt;=&gt;</code>).`,
+    solutionHtml: `${pick.why}<br>Risultato esatto: <strong>${pick.ans}</strong>.`,
+    expected: pick.ans
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M5 — Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M5</span>
+    <span class="brand-text">
+      <span class="brand-title">Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 5 · Stato e Controllo Accessi</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/05_M5_Cookie_Sessioni_e_RBAC/M5_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M5 · SPINA DORSALE</span>
+      <span class="meta">Unità 5 · Stato e Controllo Accessi &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Supera la natura senza stato di HTTP per gestire preferenze, carrello, login, logout e aree riservate per ruolo (RBAC).</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> 3 flag sul cookie di sessione (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) più <code>session_regenerate_id(true)</code> bloccano hijacking e session fixation.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M4</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> PC con XAMPP, DevTools (Application/Cookies), LIM</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: ruolo nel cookie vs sessione</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: viaggio del cookie PHPSESSID</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Cookie vs Sessioni e guardia RBAC con exit</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M5 · Slide 2 di 6</span>
+      <span class="meta">Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Ruolo salvato in un Cookie</h2>
+        <pre><code>setcookie('ruolo', 'cliente', time() + 3600);
+if (($_COOKIE['ruolo'] ?? '') === 'admin') {
+    // Area amministratore!
+}</code></pre>
+        <p class="small-note">In DevTools l'utente cambia <code>cliente</code> in <code>admin</code> in 2 secondi.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Ruolo in `$_SESSION` sul server</h2>
+        <pre><code>session_start();
+session_regenerate_id(true);
+$_SESSION['id_cliente'] = 1;
+$_SESSION['ruolo'] = 'admin';</code></pre>
+        <p class="small-note">Nel browser viaggia solo l'ID casuale <code>PHPSESSID</code>; i dati restano sul server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHART SVG SESSION FLOW -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M5 · Slide 3 di 6</span>
+      <span class="meta">Come funziona PHPSESSID tra Browser e Server</span>
+    </div>
+    <h1 class="slide-title">Flusso di login, cookie `PHPSESSID` e dati sul server</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Il browser conserva solo <code>PHPSESSID</code>; i dati restano sul server.</p>
+      <svg viewBox="0 0 880 265" role="img" aria-label="Flusso cookie PHPSESSID e sessione" style="width:100%;height:auto;max-height:350px">
+        <defs>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+          </marker>
+          <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+          </marker>
+        </defs>
+        <rect x="25" y="25" width="240" height="210" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="145" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="16" font-weight="700" fill="#0c4a6e">BROWSER</text>
+        <rect x="48" y="95" width="194" height="62" rx="8" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+        <text x="145" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#0369a1">PHPSESSID=9a7f...</text>
+        <text x="145" y="144" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" fill="#475569">HttpOnly · SameSite</text>
+
+        <rect x="555" y="25" width="300" height="210" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+        <text x="705" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="16" font-weight="700" fill="#064e3b">SERVER PHP 8</text>
+        <rect x="580" y="90" width="250" height="105" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+        <text x="705" y="118" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#064e3b">sess_9a7f... :</text>
+        <text x="705" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">id_cliente =&gt; 1</text>
+        <text x="705" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">ruolo =&gt; 'admin'</text>
+
+        <line x1="268" y1="82" x2="548" y2="82" stroke="#0369a1" stroke-width="2.8" marker-end="url(#arrB)"/>
+        <text x="408" y="72" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#0369a1">1. POST login</text>
+        <line x1="548" y1="138" x2="268" y2="138" stroke="#047857" stroke-width="2.8" marker-end="url(#arrG)"/>
+        <text x="408" y="128" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#047857">2. Set-Cookie</text>
+        <line x1="268" y1="196" x2="548" y2="196" stroke="#0369a1" stroke-width="2.8" marker-end="url(#arrB)"/>
+        <text x="408" y="186" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#0369a1">3. Cookie → RBAC OK</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: RBAC E LOGOUT -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M5 · Slide 4 di 6</span>
+      <span class="meta">Protezione pagine riservate e chiusura sessione</span>
+    </div>
+    <h1 class="slide-title">Guardia RBAC e Logout sicuro (`codice/logout.php`)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🔐 Guardia pagina Admin</h2>
+        <pre><code>session_start();
+if (!isset($_SESSION['id_cliente'])
+    || ($_SESSION['ruolo'] ?? '') !== 'admin') {
+    header('Location: login.php');
+    exit; // OBBLIGATORIO!
+}</code></pre>
+        <p class="small-note">Senza <code>exit;</code>, PHP continua a generare il corpo della pagina segreta.</p>
+      </div>
+      <div class="card soft-card">
+        <h2>🚪 Logout completo in 3 passi</h2>
+        <ul>
+          <li><strong>1. Svuota array:</strong> <code>$_SESSION = [];</code></li>
+          <li><strong>2. Scade cookie:</strong> <code>setcookie(session_name(), '', time() - 42000, ...);</code></li>
+          <li><strong>3. Distrugge file sul server:</strong> <code>session_destroy();</code></li>
+          <li><strong>4. Reindirizza:</strong> <code>header('Location: index.php'); exit;</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M5 · Slide 5 di 6</span>
+      <span class="meta">Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: Cookie, Sessioni e RBAC</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M5 · Slide 6 di 6</span>
+      <span class="meta">Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M5</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Distinguo dati da salvare in Cookie vs dati in Sessione server.</li>
+          <li><span class="chk">☐</span> Imposto sempre i flag <code>HttpOnly</code>, <code>SameSite</code> (e <code>Secure</code> in HTTPS).</li>
+          <li><span class="chk">☐</span> Chiamo <code>session_regenerate_id(true)</code> subito dopo il login.</li>
+          <li><span class="chk">☐</span> Metto sempre <code>exit;</code> dopo <code>header('Location: ...')</code> nelle guardie RBAC.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M6</h2>
+        <p>Nel modulo <strong>M6</strong> passerai alla <strong>Programmazione a Oggetti (OOP) in PHP 8</strong>, creando le classi <code>Prodotto</code> e <code>Cliente</code> del progetto.</p>
+        <p class="small-note">Apri <strong>📄 Dispensa (.md)</strong> per il laboratorio completo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../04_M4_Form_HTML5_GET_POST_Upload/M4_LIM.html">← M4 · Form HTML5, Metodi GET/POST, Validazione e Upload di File</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../06_M6_OOP_Moderna_PHP8/M6_LIM.html">M6 · Programmazione a Oggetti (OOP) in PHP 8 →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base';
+  let current = null;
+  let lastKey = '';
+  const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl;
+    badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden');
+    solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      level = btn.dataset.level;
+      nextExercise();
+    });
+  });
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+    const ok = typeof current.expected === 'function' ? current.expected(raw) : raw.toLowerCase() === String(current.expected).toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: guarda l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const items = [
+      { dato: 'preferenza tema chiaro/scuro', ans: 'cookie', why: 'Preferenza visiva non sensibile, utile anche tra visite diverse.' },
+      { dato: 'ruolo amministratore (admin/cliente)', ans: 'sessione', why: 'Dato di sicurezza: deve restare protetto sul server.' },
+      { dato: 'lingua scelta dall’interfaccia (it/en)', ans: 'cookie', why: 'Preferenza UI leggera, non critica per la sicurezza.' },
+      { dato: 'identificativo dell’utente autenticato (id_cliente)', ans: 'sessione', why: 'L’identità autenticata va gestita esclusivamente lato server.' }
+    ];
+    const p = items[rnd(0, items.length - 1)];
+    return {
+      questionHtml: `Dove conviene salvare il dato <strong>"${p.dato}"</strong>? Scrivi <code>cookie</code> oppure <code>sessione</code>.`,
+      hintHtml: `Ricorda: i cookie sono modificabili dal client, la sessione vive sul server.`,
+      solutionHtml: `Scelta corretta: <strong>${p.ans}</strong>.<br>${p.why}`,
+      expected: p.ans
+    };
+  }
+  if (level === 'inter') {
+    const ore = rnd(2, 12);
+    const sec = ore * 3600;
+    return {
+      questionHtml: `Vuoi che un cookie scada esattamente tra <strong>${ore} ore</strong>.<br>Quanti secondi devi sommare a <code>time()</code> nell'opzione <code>'expires'</code>?`,
+      hintHtml: `1 ora corrisponde a 3600 secondi (60 × 60).`,
+      solutionHtml: `<code>${ore} × 3600 = <strong>${sec}</strong></code> secondi → <code>'expires' =&gt; time() + ${sec}</code>.`,
+      expected: String(sec)
+    };
+  }
+  const scenarios = [
+    { role: 'cliente', req: 'admin', logged: true, ans: '403', why: 'Utente autenticato ma senza ruolo admin: accesso negato (403).' },
+    { role: 'admin', req: 'admin', logged: true, ans: '200', why: 'Utente autenticato con ruolo admin corrispondente: accesso consentito (200).' },
+    { role: '', req: 'admin', logged: false, ans: '302', why: 'Sessione assente: redirect (302) verso login.php con exit.' }
+  ];
+  const s = scenarios[rnd(0, scenarios.length - 1)];
+  return {
+    questionHtml: `Guardia RBAC di <code>admin_prodotti.php</code> (richiede ruolo <code>admin</code>).<br>Stato sessione: <code>${s.logged ? "id_cliente=4, ruolo='" + s.role + "'" : 'non autenticato'}</code>.<br>Quale codice HTTP atteso risponde il server? (<code>200</code>, <code>302</code> o <code>403</code>)`,
+    hintHtml: `Non loggato → redirect 302 a login.php; loggato con ruolo errato → 403 Forbidden; admin → 200 OK.`,
+    solutionHtml: `${s.why}<br>Codice corretto: <strong>${s.ans}</strong>.`,
+    expected: s.ans
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M7 — PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M7</span>
+    <span class="brand-text">
+      <span class="brand-title">PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 7 · Persistenza dei Dati</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/07_M7_Database_PDO_MySQLi_CRUD/M7_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M7 · SPINA DORSALE</span>
+      <span class="meta">Unità 7 · Persistenza dei Dati &nbsp;•&nbsp; ⏱ 90 minuti</span>
+    </div>
+    <h1 class="cover-title">PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Collega <em>Catalogo &amp; Ordini</em> a MySQL 8 usando <strong>PDO</strong> (standard principale), <strong>confronto MySQLi</strong> per l'Esame, CRUD e <strong>transazioni ACID</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> i Prepared Statements nativi (<code>EMULATE_PREPARES =&gt; false</code>) separano al 100% struttura SQL e dati utente, neutralizzando la SQL Injection alla radice.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M4, M6 e basi di SQL</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP (Apache + MySQL + phpMyAdmin), <code>codice/catalogo_ordini.sql</code></p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">PRIMA e DOPO: concatenazione SQL vs PDO Prepared</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: perché il Prepared Statement blocca SQLi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Confronto completo: PDO vs MySQLi OO e Procedurale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">CRUD completo e Transazioni ACID (ordine_nuovo.php)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 2 di 7</span>
+      <span class="meta">PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Query concatenata (e `mysql_*` rimosse)</h2>
+        <pre><code>// VULNERABILE A SQL INJECTION!
+$sql = "SELECT * FROM Clienti
+        WHERE citta = '" . $_GET['citta'] . "'";
+$ris = $pdo-&gt;query($sql);</code></pre>
+        <p class="small-note">Con <code>?citta=' OR '1'='1</code> l'attaccante legge l'intera tabella <code>Clienti</code>.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — PDO Prepared Statement nativo</h2>
+        <pre><code>$stmt = $pdo-&gt;prepare(
+    'SELECT id_cliente, cognome
+     FROM Clienti WHERE citta = :citta'
+);
+$stmt-&gt;execute([':citta' =&gt; $citta]);
+$righe = $stmt-&gt;fetchAll();</code></pre>
+        <p class="small-note">Il segnaposto <code>:citta</code> è trattato sempre come dato testuale innocuo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHART SVG PREPARED STATEMENT VS SQLI -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 3 di 7</span>
+      <span class="meta">Come il Prepared Statement separa codice SQL e dati</span>
+    </div>
+    <h1 class="slide-title">Schema visivo: Query concatenata vs Prepared Statement</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Il Prepared Statement separa struttura SQL e dati utente.</p>
+      <svg viewBox="0 0 880 265" role="img" aria-label="Query concatenata vs Prepared Statement" style="width:100%;height:auto;max-height:350px">
+        <rect x="20" y="18" width="840" height="102" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="40" y="45" font-family="Lexend,sans-serif" font-size="14" font-weight="700" fill="#991b1b">❌ CONCATENAZIONE (SQL Injection)</text>
+        <rect x="40" y="58" width="520" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="55" y="85" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">WHERE citta = '<tspan fill="#b91c1c" font-weight="700">' OR '1'='1</tspan>'</text>
+        <text x="590" y="85" font-family="Lexend,sans-serif" font-size="13" font-weight="700" fill="#991b1b">→ Legge tutto!</text>
+
+        <rect x="20" y="138" width="840" height="112" rx="12" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+        <text x="40" y="165" font-family="Lexend,sans-serif" font-size="14" font-weight="700" fill="#065f46">✅ PREPARED STATEMENT (2 fasi)</text>
+        <rect x="40" y="180" width="370" height="52" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+        <text x="55" y="202" font-family="Lexend,sans-serif" font-size="12" font-weight="700" fill="#047857">1. prepare()</text>
+        <text x="55" y="222" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">WHERE citta = :citta</text>
+
+        <rect x="440" y="180" width="400" height="52" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+        <text x="455" y="202" font-family="Lexend,sans-serif" font-size="12" font-weight="700" fill="#047857">2. execute() — Dato letterale</text>
+        <text x="455" y="222" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">:citta = "' OR '1'='1" → 0 righe</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PDO VS MYSQLI -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 4 di 7</span>
+      <span class="meta">Confronto per la Seconda Prova (`codice/esempi_mysqli.php`)</span>
+    </div>
+    <h1 class="slide-title">PDO (principale) vs MySQLi OO e Procedurale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⭐ PDO (Multi-DBMS, consigliato)</h2>
+        <pre><code>$pdo = new PDO(
+  "mysql:host=$h;dbname=$db;charset=utf8mb4",
+  $user, $pass,
+  [PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+   PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+   PDO::ATTR_EMULATE_PREPARES =&gt; false]
+);
+$stmt = $pdo-&gt;prepare('SELECT ... WHERE id = :id');
+$stmt-&gt;execute([':id' =&gt; $id]);
+$idNuovo = $pdo-&gt;lastInsertId();</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🔁 MySQLi OO / Procedurale (Esame)</h2>
+        <pre><code>// MySQLi OO
+$conn = new mysqli($h, $user, $pass, $db);
+$conn-&gt;set_charset('utf8mb4');
+$stmt = $conn-&gt;prepare(
+  'SELECT ... WHERE id_cat = ? AND prezzo &lt;= ?'
+);
+$stmt-&gt;bind_param('id', $idCat, $pMax); // i,d,s,b
+$stmt-&gt;execute();
+$ris = $stmt-&gt;get_result();
+while ($r = $ris-&gt;fetch_assoc()) { ... }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CRUD E TRANSAZIONI ACID -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 5 di 7</span>
+      <span class="meta">Operazioni CRUD e Transazioni (`codice/ordine_nuovo.php`)</span>
+    </div>
+    <h1 class="slide-title">CRUD e Transazione ACID per gli ordini</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Le 4 operazioni CRUD</h2>
+        <ul>
+          <li><strong>Create:</strong> <code>INSERT INTO Prodotti ...</code> + <code>$pdo-&gt;lastInsertId()</code>.</li>
+          <li><strong>Read:</strong> <code>SELECT ...</code> + <code>fetch()</code> (1 riga) o <code>fetchAll()</code>.</li>
+          <li><strong>Update:</strong> <code>UPDATE Prodotti SET ...</code> + <code>$stmt-&gt;rowCount()</code>.</li>
+          <li><strong>Delete:</strong> <code>DELETE FROM Prodotti WHERE id_prodotto = :id</code>.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>⚛️ Transazione Ordine (`InnoDB`)</h2>
+        <pre><code>$pdo-&gt;beginTransaction();
+try {
+    // 1. SELECT ... FOR UPDATE (blocca riga)
+    // 2. INSERT INTO Ordini
+    // 3. INSERT INTO Dettagli_Ordine
+    // 4. UPDATE Prodotti SET giacenza = giacenza - :qta
+    $pdo-&gt;commit();
+} catch (Throwable $e) {
+    if ($pdo-&gt;inTransaction()) $pdo-&gt;rollBack();
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 6 di 7</span>
+      <span class="meta">PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: PDO, MySQLi e Transazioni</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta (es. sid, commit, rollBack)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M7 · Slide 7 di 7</span>
+      <span class="meta">PHP e MySQL 8: PDO, Confronto MySQLi, CRUD e Transazioni</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M7</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Uso PDO con <code>utf8mb4</code>, eccezioni e Prepared Statements nativi.</li>
+          <li><span class="chk">☐</span> So scrivere tutte e 4 le operazioni CRUD in PDO.</li>
+          <li><span class="chk">☐</span> So leggere e tradurre Prepared Statements in MySQLi OO e procedurale.</li>
+          <li><span class="chk">☐</span> Uso <code>beginTransaction()</code>, <code>FOR UPDATE</code>, <code>commit()</code> e <code>rollBack()</code>.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M8</h2>
+        <p>Nel modulo <strong>M8</strong> blinderai l'applicazione con tutte le <strong>difese di sicurezza Web</strong>: SQLi, XSS, CSRF, <code>password_hash()</code> e autenticazione <strong>2FA OTP</strong>.</p>
+        <p class="small-note">Importa <code>codice/catalogo_ordini.sql</code> in phpMyAdmin per il laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../06_M6_OOP_Moderna_PHP8/M6_LIM.html">← M6 · Programmazione a Oggetti (OOP) in PHP 8</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../08_M8_Sicurezza_Web_e_2FA/M8_LIM.html">M8 · Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base', current = null, lastKey = '';
+  const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+    });
+  });
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+    const ok = typeof current.expected === 'function' ? current.expected(raw) : raw.toLowerCase() === String(current.expected).toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const methods = [
+      { goal: 'leggere UNA sola riga risultante in PDO', ans: 'fetch', why: '$stmt->fetch() estrae una riga alla volta.' },
+      { goal: 'leggere TUTTE le righe risultanti come array in PDO', ans: 'fetchAll', why: '$stmt->fetchAll() restituisce l’intero array di righe.' },
+      { goal: 'ottenere l’ID AUTO_INCREMENT appena inserito in PDO', ans: 'lastInsertId', why: '$pdo->lastInsertId() legge la chiave generata dalla INSERT.' },
+      { goal: 'preparare una query con segnaposto in PDO', ans: 'prepare', why: '$pdo->prepare($sql) compila il Prepared Statement.' }
+    ];
+    const m = methods[rnd(0, methods.length - 1)];
+    return {
+      questionHtml: `Quale nome di metodo PDO (senza parentesi) usi per <strong>${m.goal}</strong>?`,
+      hintHtml: `Pensa ai metodi principali di <code>$pdo</code> e <code>$stmt</code>: prepare, fetch, fetchAll, lastInsertId.`,
+      solutionHtml: `Metodo corretto: <strong><code>${m.ans}</code></strong>.<br>${m.why}`,
+      expected: m.ans
+    };
+  }
+  if (level === 'inter') {
+    const fields = [
+      { label: 'nome_prodotto (string)', code: 's' },
+      { label: 'prezzo_unitario (float)', code: 'd' },
+      { label: 'giacenza (int)', code: 'i' },
+      { label: 'citta (string)', code: 's' },
+      { label: 'id_categoria (int)', code: 'i' }
+    ];
+    const chosen = [fields[rnd(0, 4)], fields[rnd(0, 4)], fields[rnd(0, 4)]];
+    const sig = chosen.map(f => f.code).join('');
+    return {
+      questionHtml: `In <strong>MySQLi OO</strong> devi passare a <code>$stmt-&gt;bind_param(...)</code> questi 3 parametri in ordine:<br>1) <code>${chosen[0].label}</code> · 2) <code>${chosen[1].label}</code> · 3) <code>${chosen[2].label}</code>.<br>Quale stringa di 3 lettere devi scrivere?`,
+      hintHtml: `Legenda MySQLi: <code>i</code> = int, <code>d</code> = double/float, <code>s</code> = string.`,
+      solutionHtml: `${chosen[0].code} + ${chosen[1].code} + ${chosen[2].code} = <strong><code>${sig}</code></strong>.`,
+      expected: sig
+    };
+  }
+  const giac = rnd(2, 8);
+  const req = rnd(1, 10);
+  const ok = req <= giac;
+  const ans = ok ? 'commit' : 'rollBack';
+  return {
+    questionHtml: `Transazione ordine in <code>ordine_nuovo.php</code>: la giacenza attuale bloccata con <code>FOR UPDATE</code> è <strong>${giac}</strong>, il cliente richiede <strong>${req}</strong> unità.<br>Quale metodo PDO viene chiamato alla fine? (<code>commit</code> o <code>rollBack</code>)`,
+    hintHtml: `Se la quantità richiesta supera la giacenza, viene lanciata un'eccezione nel blocco try.`,
+    solutionHtml: `${req} ${ok ? '≤' : '>'} ${giac}: ${ok ? 'tutte le query riescono e la transazione conferma con' : 'eccezione catturata nel catch, annulla tutto con'} <strong><code>${ans}</code></strong>.`,
+    expected: ans
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>

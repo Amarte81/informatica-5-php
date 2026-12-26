@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M1 — Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8 (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="mandatory">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M1</span>
+    <span class="brand-text">
+      <span class="brand-title">Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 1 · Fondamenti Server-Side</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/01_M1_Architettura_Web_e_Ambiente/M1_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M1 · OBBLIGATORIO</span>
+      <span class="meta">Unità 1 · Fondamenti Server-Side &nbsp;•&nbsp; ⏱ 45 minuti</span>
+    </div>
+    <h1 class="cover-title">Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Chiarisce come collaborano browser, Apache, PHP 8 e MySQL 8 e avvia il progetto filo rosso <strong>Catalogo &amp; Ordini</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> oltre il 74% dei siti Web dinamici con linguaggio server noto utilizza PHP; PHP 8 esegue il codice lato server e invia solo HTML al browser.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Basi di HTML5 e navigazione Web.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP (Apache + MySQL + PHP 8.2+), VS Code, browser</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: file:// vs localhost</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: architettura Web a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Il primo script PHP 8 e strict_types</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Ambienti di lavoro e laboratorio d'aula</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M1 · Slide 2 di 6</span>
+      <span class="meta">Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Doppio clic dal Desktop (`file://`)</h2>
+        <ul>
+          <li>Lo studente apre <code>file:///.../catalogo.php</code> direttamente nel browser.</li>
+          <li>Il browser <strong>non possiede l'interprete PHP</strong>: mostra testo grezzo o codice nascosto.</li>
+          <li>Nessuna richiesta HTTP raggiunge Apache o MySQL.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Esecuzione tramite server (`http://localhost`)</h2>
+        <ul>
+          <li>Il file vive in <code>htdocs/catalogo_ordini/</code> con Apache attivo in XAMPP.</li>
+          <li>Apache passa il file `.php` al motore <strong>PHP 8</strong> sul server.</li>
+          <li>Il browser riceve solo <strong>HTML puro</strong>: il sorgente PHP resta invisibile e protetto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHART SVG ARCHITETTURA 3 LIVELLI -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M1 · Slide 3 di 6</span>
+      <span class="meta">Architettura Web a 3 livelli · Ciclo Request / Response</span>
+    </div>
+    <h1 class="slide-title">Come funziona il ciclo HTTP verso una pagina PHP 8</h1>
+    <div class="single-col-wide">
+      <p class="small-note">PHP gira sul <strong>Server</strong>; il browser riceve solo HTML o JSON.</p>
+      <svg viewBox="0 0 880 270" role="img" aria-label="Architettura Web a 3 livelli" style="width:100%;height:auto;max-height:350px">
+        <defs>
+          <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+          </marker>
+          <marker id="arrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+          </marker>
+        </defs>
+        <rect x="20" y="30" width="230" height="205" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="135" y="70" text-anchor="middle" font-family="Lexend,sans-serif" font-size="16" font-weight="700" fill="#0c4a6e">1. CLIENT</text>
+        <text x="135" y="102" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" fill="#0369a1">Browser</text>
+        <text x="135" y="145" text-anchor="middle" font-family="Lexend,sans-serif" font-size="13" fill="#1e293b">HTML5 · CSS3 · JS</text>
+        <text x="135" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#0c4a6e">Solo HTML</text>
+
+        <rect x="325" y="30" width="240" height="205" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+        <text x="445" y="70" text-anchor="middle" font-family="Lexend,sans-serif" font-size="16" font-weight="700" fill="#064e3b">2. SERVER</text>
+        <text x="445" y="102" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" fill="#047857">Apache + PHP 8</text>
+        <text x="445" y="145" text-anchor="middle" font-family="Lexend,sans-serif" font-size="13" fill="#1e293b">Form · Sessioni · RBAC</text>
+        <text x="445" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#064e3b">XAMPP / php -S</text>
+
+        <rect x="640" y="30" width="220" height="205" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="750" y="70" text-anchor="middle" font-family="Lexend,sans-serif" font-size="16" font-weight="700" fill="#78350f">3. DATI</text>
+        <text x="750" y="102" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" fill="#b45309">MySQL 8</text>
+        <text x="750" y="145" text-anchor="middle" font-family="Lexend,sans-serif" font-size="13" fill="#1e293b">Clienti · Prodotti · Ordini</text>
+        <text x="750" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#78350f">InnoDB 3NF</text>
+
+        <line x1="252" y1="112" x2="320" y2="112" stroke="#0369a1" stroke-width="3" marker-end="url(#arrSky)"/>
+        <text x="286" y="100" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="600" fill="#0369a1">HTTP</text>
+        <line x1="320" y1="170" x2="252" y2="170" stroke="#047857" stroke-width="3" marker-end="url(#arrEm)"/>
+        <text x="286" y="192" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="600" fill="#047857">HTML</text>
+
+        <line x1="567" y1="112" x2="635" y2="112" stroke="#0369a1" stroke-width="3" marker-end="url(#arrSky)"/>
+        <text x="601" y="100" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="600" fill="#0369a1">PDO</text>
+        <line x1="635" y1="170" x2="567" y2="170" stroke="#047857" stroke-width="3" marker-end="url(#arrEm)"/>
+        <text x="601" y="192" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="600" fill="#047857">Dati</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CODICE + SPIEGAZIONE -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M1 · Slide 4 di 6</span>
+      <span class="meta">Primo script PHP 8 · Progetto Catalogo &amp; Ordini</span>
+    </div>
+    <h1 class="slide-title">Tag PHP 8, `strict_types` e stampa sicura</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Primo file `test_m1.php`</h2>
+        <pre class="prompt-box"><code>&lt;?php
+declare(strict_types=1);
+$negozio = '[negozio: Catalogo &amp; Ordini]';
+$ora = date('H:i:s');
+?&gt;
+&lt;h1&gt;&lt;?= htmlspecialchars($negozio, ENT_QUOTES, 'UTF-8') ?&gt;&lt;/h1&gt;
+&lt;p&gt;Server: &lt;?= $ora ?&gt; — PHP &lt;?= PHP_VERSION ?&gt;&lt;/p&gt;</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+      <div class="card soft-card">
+        <h2>🔍 Quattro regole d'oro</h2>
+        <ul>
+          <li><strong><code>&lt;?php ... ?&gt;</code>:</strong> delimita il codice eseguito sul server.</li>
+          <li><strong><code>&lt;?= ... ?&gt;</code>:</strong> stampa rapida equivalente a <code>&lt;?php echo ...; ?&gt;</code>.</li>
+          <li><strong><code>declare(strict_types=1);</code>:</strong> attiva il controllo rigoroso dei tipi in PHP 8.</li>
+          <li><strong>File solo PHP:</strong> ometti <code>?&gt;</code> finale per non inviare spazi bianchi prima degli header.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: AMBIENTI E LABORATORIO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M1 · Slide 5 di 6</span>
+      <span class="meta">Ambienti operativi e laboratorio d'aula</span>
+    </div>
+    <h1 class="slide-title">XAMPP, `php -S`, Altervista e laboratorio</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🖥️ Dove eseguire PHP 8</h2>
+        <table class="clean-table">
+          <thead>
+            <tr><th>Ambiente</th><th>Uso consigliato</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>XAMPP</strong></td><td>Standard di laboratorio (Apache + MySQL + phpMyAdmin in <code>htdocs/</code>).</td></tr>
+            <tr><td><strong><code>php -S localhost:8000</code></strong></td><td>Test rapidi da terminale VS Code senza configurare Apache.</td></tr>
+            <tr><td><strong>Altervista / LAMP</strong></td><td>Pubblicazione online attivando PHP 8.x nel pannello hosting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🧪 Laboratorio d'aula (20 min)</h2>
+        <ul>
+          <li><strong>Base:</strong> avvia Apache in XAMPP, esegui <code>test_m1.php</code> su <code>http://localhost/</code> e controlla il sorgente HTML.</li>
+          <li><strong>Intermedio:</strong> avvia lo stesso file con <code>php -S localhost:8000</code> e verifica <code>Status 200</code> nei DevTools.</li>
+          <li><strong>Avanzato:</strong> esegui <code>php -m</code> da terminale, verifica <code>pdo_mysql</code> e <code>mysqli</code> e annota lo stack LAMP.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M1 · Slide 6 di 6</span>
+      <span class="meta">Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M1</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> So spiegare i 3 livelli dell'architettura Web (Client, Server PHP, DBMS).</li>
+          <li><span class="chk">☐</span> Distinguo l'esecuzione lato server (PHP) dal risultato nel browser (HTML).</li>
+          <li><span class="chk">☐</span> Ho eseguito il primo script PHP tramite <code>http://localhost</code>.</li>
+          <li><span class="chk">☐</span> Conosco i tag <code>&lt;?php</code>, <code>&lt;?=</code> e <code>declare(strict_types=1);</code>.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M2</h2>
+        <p>Nel modulo <strong>M2</strong> costruirai i calcoli del progetto <em>Catalogo &amp; Ordini</em> usando variabili, operatori moderni PHP 8 (<code>===</code>, <code>??</code>, <code>match</code>) e cicli.</p>
+        <p class="small-note">Consulta la <strong>Dispensa (.md)</strong> in alto per gli esercizi svolti e le fonti complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><span class="small-note">Inizio percorso</span></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../02_M2_Sintassi_Variabili_e_Flusso/M2_LIM.html">M2 · Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

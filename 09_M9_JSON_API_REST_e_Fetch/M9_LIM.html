@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M9 — Scambio Dati Moderno: JSON, API REST con PHP e Fetch (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="advanced">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M9</span>
+    <span class="brand-text">
+      <span class="brand-title">Scambio Dati Moderno: JSON, API REST con PHP e Fetch</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 9 · Servizi Web e Asincronia</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/09_M9_JSON_API_REST_e_Fetch/M9_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M9 · AVANZATO / EXTRA</span>
+      <span class="meta">Unità 9 · Servizi Web e Asincronia &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Scambio Dati Moderno: JSON, API REST con PHP e Fetch</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Trasforma il catalogo PHP in un servizio <strong>API REST JSON</strong> interrogabile dal browser con <code>fetch()</code> senza ricaricare l'intera pagina.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> il formato JSON riduce del 30–50% la dimensione dei payload rispetto a XML equivalente e si integra nativamente con JavaScript e PHP 8.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M7, M8</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP, DevTools (Network), <code>codice/api_prodotti.php</code></p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">PRIMA e DOPO: JSON sporco vs endpoint REST pulito</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: chiamata asincrona fetch() ↔ PHP JSON</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Verbi REST, codici HTTP e scelta JSON vs XML</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M9 · Slide 2 di 6</span>
+      <span class="meta">Scambio Dati Moderno: JSON, API REST con PHP e Fetch</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Output misto e sempre `200 OK`</h2>
+        <pre><code>echo "DEBUG OK"; // Rompe il parser JSON!
+echo json_encode($prodotti);</code></pre>
+        <p class="small-note">Manca l'header <code>application/json</code> e qualsiasi stampa extra genera <code>SyntaxError</code> nel browser.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Header JSON + Codici HTTP semantici</h2>
+        <pre><code>header('Content-Type: application/json; charset=utf-8');
+if (!$prodotto) {
+    http_response_code(404);
+    echo json_encode(['errore' =&gt; 'Non trovato']);
+    exit;
+}
+echo json_encode(['prodotto' =&gt; $prodotto]);</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHART SVG FETCH + REST -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M9 · Slide 3 di 6</span>
+      <span class="meta">Flusso asincrono Browser fetch() ↔ codice/api_prodotti.php</span>
+    </div>
+    <h1 class="slide-title">Ciclo asincrono `fetch()` + PHP JSON + MySQL 8</h1>
+    <div class="single-col-wide">
+      <p class="small-note"><code>fetch()</code> scambia JSON senza ricaricare la pagina.</p>
+      <svg viewBox="0 0 880 255" role="img" aria-label="Ciclo fetch e API REST PHP JSON" style="width:100%;height:auto;max-height:350px">
+        <defs>
+          <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/>
+          </marker>
+          <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+          </marker>
+        </defs>
+        <rect x="20" y="25" width="260" height="200" rx="14" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+        <text x="150" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="700" fill="#581c87">BROWSER (JS)</text>
+        <text x="150" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">fetch('api_prodotti.php')</text>
+        <text x="150" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">await resp.json()</text>
+        <text x="150" y="186" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" fill="#581c87">Aggiorna DOM</text>
+
+        <rect x="550" y="25" width="310" height="200" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+        <text x="705" y="62" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="700" fill="#064e3b">PHP (`api_prodotti.php`)</text>
+        <text x="705" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">json_decode(php://input)</text>
+        <text x="705" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">PDO → MySQL 8</text>
+        <text x="705" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#047857">echo json_encode()</text>
+
+        <line x1="283" y1="92" x2="544" y2="92" stroke="#7e22ce" stroke-width="3" marker-end="url(#arrP)"/>
+        <text x="413" y="80" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#7e22ce">GET / POST JSON</text>
+
+        <line x1="544" y1="168" x2="283" y2="168" stroke="#047857" stroke-width="3" marker-end="url(#arrTeal)"/>
+        <text x="413" y="192" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="#047857">200 / 201 JSON</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: VERBI REST + JSON VS XML -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M9 · Slide 4 di 6</span>
+      <span class="meta">Semantica REST e formati di interscambio</span>
+    </div>
+    <h1 class="slide-title">Verbi REST, codici di stato e JSON vs XML</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📌 Verbi e codici HTTP</h2>
+        <table class="clean-table">
+          <thead><tr><th>Verbo</th><th>Azione</th><th>Successo</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td>Leggi risorsa/lista</td><td><code>200 OK</code></td></tr>
+            <tr><td><code>POST</code></td><td>Crea risorsa</td><td><code>201 Created</code></td></tr>
+            <tr><td><code>PUT / PATCH</code></td><td>Aggiorna risorsa</td><td><code>200 OK</code></td></tr>
+            <tr><td><code>DELETE</code></td><td>Elimina risorsa</td><td><code>200 / 204</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>⚖️ JSON vs XML e errori chiave</h2>
+        <ul>
+          <li><strong>JSON:</strong> leggero, nativo per JS e API REST (<code>application/json</code>).</li>
+          <li><strong>XML:</strong> schemi rigorosi XSD/DTD, attributi, scambi istituzionali (<code>application/xml</code>).</li>
+          <li><strong>Codici di errore:</strong> <code>400</code> (JSON malformato), <code>403</code> (non admin), <code>404</code> (non trovato), <code>422</code> (dati non validi).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M9 · Slide 5 di 6</span>
+      <span class="meta">Scambio Dati Moderno: JSON, API REST con PHP e Fetch</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: REST, JSON e codici HTTP</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi verbo o codice HTTP..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M9 · Slide 6 di 6</span>
+      <span class="meta">Scambio Dati Moderno: JSON, API REST con PHP e Fetch</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M9</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Imposto sempre <code>Content-Type: application/json</code> e <code>http_response_code()</code>.</li>
+          <li><span class="chk">☐</span> Uso <code>json_encode()</code> e <code>json_decode(file_get_contents('php://input'), true)</code>.</li>
+          <li><span class="chk">☐</span> Associo verbi REST e codici HTTP corretti (<code>200</code>, <code>201</code>, <code>400</code>, <code>403</code>, <code>404</code>, <code>422</code>).</li>
+          <li><span class="chk">☐</span> Verifico sempre <code>resp.ok</code> dopo una chiamata <code>fetch()</code>.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M10</h2>
+        <p>Nel modulo finale <strong>M10</strong> unirai tutti i moduli nella simulazione completa della <strong>Seconda Prova</strong> su <em>Catalogo &amp; Ordini</em>.</p>
+        <p class="small-note">Apri <strong>📄 Dispensa (.md)</strong> per il laboratorio `fetch` e `curl`.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../08_M8_Sicurezza_Web_e_2FA/M8_LIM.html">← M8 · Sicurezza Web Lato Server: SQLi, XSS, CSRF, Password e 2FA</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../10_M10_Progetto_Seconda_Prova/M10_LIM.html">M10 · Laboratorio Esame di Stato: Progetto Catalogo &amp; Ordini →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base', current = null, lastKey = '';
+  const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+    });
+  });
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+    const ok = typeof current.expected === 'function' ? current.expected(raw) : raw.toLowerCase() === String(current.expected).toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const ops = [
+      { desc: 'ottenere l’elenco completo dei prodotti in catalogo', ans: 'GET' },
+      { desc: 'creare un nuovo prodotto tramite payload JSON', ans: 'POST' },
+      { desc: 'eliminare un prodotto esistente tramite il suo ID', ans: 'DELETE' },
+      { desc: 'aggiornare il prezzo di un prodotto esistente', ans: 'PATCH' }
+    ];
+    const o = ops[rnd(0, ops.length - 1)];
+    return {
+      questionHtml: `Quale verbo HTTP REST corrisponde all'operazione: <strong>${o.desc}</strong>?`,
+      hintHtml: `Scegli tra <code>GET</code>, <code>POST</code>, <code>PATCH</code> (o <code>PUT</code>) e <code>DELETE</code>.`,
+      solutionHtml: `Verbo corretto: <strong><code>${o.ans}</code></strong>.`,
+      expected: (val) => o.ans === 'PATCH' ? ['patch', 'put'].includes(val.toLowerCase()) : val.toLowerCase() === o.ans.toLowerCase()
+    };
+  }
+  if (level === 'inter') {
+    const id = rnd(100, 999);
+    const codes = [
+      { desc: `GET api_prodotti.php?id=${id} ma l'ID ${id} non esiste nel DB`, ans: '404', why: 'Risorsa inesistente → 404 Not Found.' },
+      { desc: `POST api_prodotti.php eseguito da un cliente (ruolo non admin)`, ans: '403', why: 'Privilegi insufficienti → 403 Forbidden.' },
+      { desc: `POST api_prodotti.php andato a buon fine con nuovo prodotto creato`, ans: '201', why: 'Nuova risorsa creata → 201 Created.' },
+      { desc: `POST api_prodotti.php con body JSON troncato e sintatticamente invalido`, ans: '400', why: 'Payload malformato → 400 Bad Request.' },
+      { desc: `POST api_prodotti.php con JSON valido ma prezzo_unitario = -10`, ans: '422', why: 'Errore di validazione semantica → 422 Unprocessable Entity.' }
+    ];
+    const c = codes[rnd(0, codes.length - 1)];
+    return {
+      questionHtml: `Scenario API: <strong>${c.desc}</strong>.<br>Quale codice di stato HTTP (3 cifre) deve impostare <code>http_response_code(...)</code>?`,
+      hintHtml: `Codici usati in <code>codice/api_prodotti.php</code>: 200, 201, 400, 403, 404, 422.`,
+      solutionHtml: `${c.why}<br>Codice corretto: <strong>${c.ans}</strong>.`,
+      expected: c.ans
+    };
+  }
+  const status = [200, 201, 403, 404, 500][rnd(0, 4)];
+  const isOk = status >= 200 && status <= 299;
+  return {
+    questionHtml: `Il browser esegue <code>const resp = await fetch('api_prodotti.php');</code> e il server risponde con HTTP <strong>${status}</strong>.<br>Quanto vale la proprietà booleana <code>resp.ok</code> in JavaScript? (<code>true</code> o <code>false</code>)`,
+    hintHtml: `In Fetch API, <code>resp.ok</code> è <code>true</code> solo per gli stati nell'intervallo 200–299.`,
+    solutionHtml: `Stato ${status} ${isOk ? 'rientra' : 'è fuori'} da 200–299, quindi <code>resp.ok</code> vale <strong><code>${isOk}</code></strong>.`,
+    expected: String(isOk)
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>

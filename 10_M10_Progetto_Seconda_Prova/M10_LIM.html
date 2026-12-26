@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M10 — Laboratorio Esame di Stato: Progetto Catalogo &amp; Ordini (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="advanced">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M10</span>
+    <span class="brand-text">
+      <span class="brand-title">Laboratorio Esame di Stato: Progetto Catalogo &amp; Ordini</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 10 · Sintesi e Seconda Prova</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/10_M10_Progetto_Seconda_Prova/M10_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M10 · AVANZATO / EXTRA</span>
+      <span class="meta">Unità 10 · Sintesi e Seconda Prova &nbsp;•&nbsp; ⏱ 90 minuti</span>
+    </div>
+    <h1 class="cover-title">Laboratorio Esame di Stato: Progetto Catalogo &amp; Ordini</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Integra i moduli <code>M1</code>–<code>M9</code> nell'applicazione funzionante <code>codice/</code> e allena il metodo in 5 passi per affrontare la <strong>Seconda Prova</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> 10 moduli, 6 tabelle 3NF, 11 script PHP 8+ verificati e 5 difese di sicurezza integrate in un'unica architettura pronta per XAMPP e Altervista.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M1–M9 completi</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP, phpMyAdmin, cartella <code>codice/</code> del repository</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">PRIMA e DOPO: metodo per la Seconda Prova</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: mappa completa di Catalogo &amp; Ordini</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Relazione tecnica: Hardware, Software e Deploy</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Simulazione d'esame e laboratorio a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist finale di preparazione alla Maturità</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M10 · Slide 2 di 6</span>
+      <span class="meta">Metodo operativo per la Seconda Prova di Informatica</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO in sede d'Esame</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Codice improvvisato senza progetto</h2>
+        <ul>
+          <li>Inizia a scrivere PHP prima di fissare schema 3NF e chiavi esterne.</li>
+          <li>Concatena variabili SQL e dimentica <code>htmlspecialchars()</code>.</li>
+          <li>Trascura il controllo RBAC e la relazione sulle risorse tecnologiche.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Metodo in 5 passi verificabili</h2>
+        <ul>
+          <li><strong>1. DB 3NF:</strong> tabelle, PK/FK, <code>CHECK</code> e <code>InnoDB</code>.</li>
+          <li><strong>2. Config unica:</strong> <code>db.php</code> con PDO, <code>e()</code>, CSRF e RBAC.</li>
+          <li><strong>3. Flussi separati:</strong> consultazione GET, login 2FA, CRUD, transazioni.</li>
+          <li><strong>4. API JSON + Relazione:</strong> 3 livelli, LAMP, sicurezza e backup.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHART SVG ARCHITETTURA PROGETTO -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">M10 · Slide 3 di 6</span>
+      <span class="meta">Mappa completa dei file in codice/</span>
+    </div>
+    <h1 class="slide-title">Architettura integrata del progetto `Catalogo &amp; Ordini`</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Tutti i file in <code>codice/</code> condividono <code>config/db.php</code> e lo schema 3NF.</p>
+      <svg viewBox="0 0 880 270" role="img" aria-label="Mappa architetturale di Catalogo e Ordini" style="width:100%;height:auto;max-height:350px">
+        <rect x="20" y="20" width="250" height="230" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2"/>
+        <text x="145" y="52" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">Pagine &amp; API</text>
+        <text x="40" y="90" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">index.php</text>
+        <text x="40" y="122" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">login.php (2FA)</text>
+        <text x="40" y="154" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">admin_prodotti.php</text>
+        <text x="40" y="186" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">ordine_nuovo.php</text>
+        <text x="40" y="218" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">api_prodotti.php</text>
+
+        <rect x="315" y="20" width="250" height="230" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2.2"/>
+        <text x="440" y="52" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" font-weight="700" fill="#064e3b">Core PHP 8</text>
+        <text x="335" y="100" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#047857">config/db.php</text>
+        <text x="335" y="148" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#047857">models/Prodotto.php</text>
+        <text x="335" y="196" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#047857">models/Cliente.php</text>
+
+        <rect x="610" y="20" width="250" height="230" rx="14" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.2"/>
+        <text x="735" y="52" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" font-weight="700" fill="#581c87">MySQL 8 (3NF)</text>
+        <text x="630" y="90" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">Categorie · Prodotti</text>
+        <text x="630" y="132" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">Clienti (RBAC/2FA)</text>
+        <text x="630" y="174" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">Ordini · Dettagli</text>
+        <text x="630" y="216" font-family="JetBrains Mono,monospace" font-size="12" fill="#1e293b">Log_Accessi</text>
+
+        <line x1="272" y1="135" x2="312" y2="135" stroke="#0369a1" stroke-width="3"/>
+        <line x1="567" y1="135" x2="607" y2="135" stroke="#047857" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: RELAZIONE TECNICA E DEPLOY -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M10 · Slide 4 di 6</span>
+      <span class="meta">Relazione per il committente e pubblicazione</span>
+    </div>
+    <h1 class="slide-title">Relazione Tecnica (Hardware/Software) e Deploy</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🖥️ Risorse Hardware &amp; Software</h2>
+        <ul>
+          <li><strong>Hardware:</strong> server multi-core, RAM dimensionata, SSD/NVMe in <strong>RAID</strong>, Object Storage per foto, <strong>UPS</strong> e backup giornalieri remoti.</li>
+          <li><strong>Software:</strong> Linux + Apache/Nginx + <strong>PHP 8.2+</strong> + <strong>MySQL 8+</strong> (stack LAMP/LEMP) + certificato <strong>HTTPS (TLS 1.3)</strong>.</li>
+          <li><strong>Accessibilità:</strong> layout responsive fruibile su desktop e smartphone.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🚀 Dal laboratorio (XAMPP) a Altervista</h2>
+        <ul>
+          <li><strong>XAMPP:</strong> copia <code>codice/</code> in <code>htdocs/catalogo_ordini/</code> e importa <code>catalogo_ordini.sql</code> in phpMyAdmin.</li>
+          <li><strong>Altervista / LAMP:</strong> attiva PHP 8.x, carica i file, imposta le credenziali del DB remoto in <code>config/db.php</code> e forza HTTPS.</li>
+          <li><strong>Mai</strong> pubblicare password di produzione su repository Git pubblici!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SIMULAZIONE ESAME -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M10 · Slide 5 di 6</span>
+      <span class="meta">Laboratorio di simulazione Seconda Prova (45 min)</span>
+    </div>
+    <h1 class="slide-title">Simulazione guidata a 3 livelli su `Catalogo &amp; Ordini`</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🎯 Tracce graduate</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Consegna operativa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Base</strong></td><td>Importa <code>catalogo_ordini.sql</code>, esegui l'intero flusso registrazione → login → ordine in XAMPP e verifica i record in phpMyAdmin.</td></tr>
+            <tr><td><strong>Intermedio</strong></td><td>Implementa <code>miei_ordini.php</code> con <code>INNER JOIN</code> PDO, guardia RBAC e escape <code>e()</code>.</td></tr>
+            <tr><td><strong>Avanzato</strong></td><td>Implementa <code>annulla_ordine.php</code> in transazione ACID con ripristino giacenze + output JSON + 1 pagina di Relazione Tecnica.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔑 Credenziali demo in `catalogo_ordini.sql`</h2>
+        <ul>
+          <li><strong>Password per tutti:</strong> <code>Didattica2026!</code></li>
+          <li><strong>Admin:</strong> <code>admin@scuola.it</code> (accesso a <code>admin_prodotti.php</code>).</li>
+          <li><strong>Cliente standard:</strong> <code>anna.bianchi@scuola.it</code>.</li>
+          <li><strong>Cliente 2FA attiva:</strong> <code>luca.verdi@scuola.it</code> (testa il flusso OTP in <code>login.php</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M10 · Slide 6 di 6</span>
+      <span class="meta">Laboratorio Esame di Stato: Progetto Catalogo &amp; Ordini</span>
+    </div>
+    <h1 class="slide-title">Checklist finale: pronti per la Seconda Prova</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica completa del percorso M1–M10</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Progetto e importo uno schema relazionale 3NF in MySQL 8 (<code>InnoDB</code>).</li>
+          <li><span class="chk">☐</span> Scrivo PDO Prepared Statements, CRUD, transazioni ACID e leggo MySQLi.</li>
+          <li><span class="chk">☐</span> Applico SQLi, XSS, CSRF, <code>password_hash</code>, RBAC con <code>exit;</code> e 2FA OTP.</li>
+          <li><span class="chk">☐</span> Espongo API REST JSON con <code>fetch()</code> e redigo la Relazione Tecnica.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>🏆 Percorso completato!</h2>
+        <p>Torna all'<strong>Indice del corso</strong> per ripassare qualsiasi modulo o scarica la cartella <strong><code>codice/</code></strong> dal repository GitHub per esercitarti in autonomia su XAMPP.</p>
+        <p class="small-note">Consulta <strong>📄 Dispensa (.md)</strong> per le soluzioni complete della simulazione d'esame.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../09_M9_JSON_API_REST_e_Fetch/M9_LIM.html">← M9 · Scambio Dati Moderno: JSON, API REST con PHP e Fetch</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><span class="small-note">Fine percorso</span></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

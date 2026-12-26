@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4 — Form HTML5, Metodi GET/POST, Validazione e Upload di File (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">M4</span>
+    <span class="brand-text">
+      <span class="brand-title">Form HTML5, Metodi GET/POST, Validazione e Upload di File</span>
+      <span class="brand-sub">PHP 8+: Guida e Lezioni per il Web Lato Server · Unità 4 · Interazione con l'Utente</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/informatica-5-php/blob/main/04_M4_Form_HTML5_GET_POST_Upload/M4_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">M4 · SPINA DORSALE</span>
+      <span class="meta">Unità 4 · Interazione con l'Utente &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Form HTML5, Metodi GET/POST, Validazione e Upload di File</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Riceve e valida in sicurezza i dati dai moduli HTML5 con <code>$_GET</code>, <code>$_POST</code>, <code>filter_input()</code> e gestisce l'upload di immagini con <code>$_FILES</code>.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> applicare 4 controlli lato server (errore, peso, MIME reale con <code>finfo</code>, nome casuale) blocca il 100% degli upload di script mascherati da immagine.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> M3</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> PC con XAMPP, VS Code, DevTools, LIM</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: input grezzo vs validato</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">GET vs POST e pattern PRG</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Upload sicuro con $_FILES e finfo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA / DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M4 · Slide 2 di 6</span>
+      <span class="meta">Form HTML5, Metodi GET/POST, Validazione e Upload di File</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Input fidato e stampa diretta</h2>
+        <pre><code>$q = $_GET['q'];
+echo "&lt;p&gt;Ricerca: " . $q . "&lt;/p&gt;";</code></pre>
+        <ul>
+          <li>Solleva warning se <code>q</code> manca nell'URL.</li>
+          <li>Permette attacchi <strong>XSS</strong> se l'utente inserisce tag <code>&lt;script&gt;</code>.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — `filter_input()` + `htmlspecialchars()`</h2>
+        <pre><code>$q = trim((string) ($_GET['q'] ?? ''));
+$cat = filter_input(INPUT_GET, 'cat', FILTER_VALIDATE_INT) ?: 0;
+echo htmlspecialchars($q, ENT_QUOTES, 'UTF-8');</code></pre>
+        <ul>
+          <li>Mai fidarsi dell'HTML: ripeti sempre la validazione sul server.</li>
+          <li>Escape HTML obbligatorio su ogni dato utente in uscita.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: GET VS POST + PRG -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M4 · Slide 3 di 6</span>
+      <span class="meta">Scelta del metodo HTTP e validazione</span>
+    </div>
+    <h1 class="slide-title">Quando usare `GET`, quando `POST` e il pattern PRG</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📌 `GET` vs `POST`</h2>
+        <table class="clean-table">
+          <thead><tr><th>Criterio</th><th>GET (<code>$_GET</code>)</th><th>POST (<code>$_POST</code>)</th></tr></thead>
+          <tbody>
+            <tr><td>Posizione dati</td><td>URL (<code>?q=ssd&amp;cat=2</code>)</td><td>Body HTTP</td></tr>
+            <tr><td>Segnalibro</td><td>Condivisibile</td><td>Non nell'URL</td></tr>
+            <tr><td>Scopo</td><td>Ricerche, filtri</td><td>Login, CRUD, upload</td></tr>
+            <tr><td>Modifica DB</td><td><strong>Mai</strong></td><td>Sì, con controlli</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔄 Pattern PRG (Post / Redirect / Get)</h2>
+        <ul>
+          <li><strong>1. POST:</strong> il server riceve e valida i dati con <code>filter_input()</code>.</li>
+          <li><strong>2. Redirect:</strong> salva i dati ed esegue <code>header('Location: index.php'); exit;</code>.</li>
+          <li><strong>3. GET:</strong> il browser carica la pagina di conferma.</li>
+          <li><strong>Vantaggio:</strong> premere F5 non invia mai un ordine duplicato!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: UPLOAD SICURO -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M4 · Slide 4 di 6</span>
+      <span class="meta">Gestione file caricati in codice/admin_prodotti.php</span>
+    </div>
+    <h1 class="slide-title">Upload sicuro con `multipart/form-data` e `$_FILES`</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 I 4 controlli lato server</h2>
+        <pre><code>if ($_FILES['img']['error'] === UPLOAD_ERR_OK) {
+    $tmp = $_FILES['img']['tmp_name'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))-&gt;file($tmp);
+    $ok = ['image/jpeg' =&gt; 'jpg', 'image/png' =&gt; 'png'];
+    if ($_FILES['img']['size'] &lt;= 2_000_000 &amp;&amp; isset($ok[$mime])) {
+        $nome = bin2hex(random_bytes(8)) . '.' . $ok[$mime];
+        move_uploaded_file($tmp, __DIR__ . '/uploads/' . $nome);
+    }
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🛡️ Perché ogni controllo conta</h2>
+        <ul>
+          <li><strong><code>enctype="multipart/form-data"</code>:</strong> senza questo attributo <code>$_FILES</code> resta vuoto.</li>
+          <li><strong><code>finfo</code>:</strong> legge i byte reali del file, smascherando falsi <code>shell.php.png</code>.</li>
+          <li><strong>Limite peso:</strong> blocca file enormi (es. 2 MB max).</li>
+          <li><strong>Nome casuale:</strong> evita sovrascritture e path traversal (<code>../</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M4 · Slide 5 di 6</span>
+      <span class="meta">Form HTML5, Metodi GET/POST, Validazione e Upload di File</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: GET/POST, filtri e upload</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenMain">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Caricamento esercizio...</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta (es. GET, POST, false)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">M4 · Slide 6 di 6</span>
+      <span class="meta">Form HTML5, Metodi GET/POST, Validazione e Upload di File</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo M4</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Scelgo <code>GET</code> per filtri/ricerche e <code>POST</code> per scritture e login.</li>
+          <li><span class="chk">☐</span> Valido ogni campo lato server con <code>filter_input()</code> e <code>trim()</code>.</li>
+          <li><span class="chk">☐</span> Uso sempre <code>htmlspecialchars(..., ENT_QUOTES, 'UTF-8')</code> in output.</li>
+          <li><span class="chk">☐</span> Gestisco l'upload con <code>multipart/form-data</code>, <code>finfo</code> e nome casuale.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: M5</h2>
+        <p>Nel modulo <strong>M5</strong> supererai la natura stateless di HTTP con <strong>Cookie sicuri, Sessioni server e controllo accessi RBAC</strong>.</p>
+        <p class="small-note">Apri <strong>📄 Dispensa (.md)</strong> per gli esercizi svolti e il laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../03_M3_Array_e_Funzioni_PHP8/M3_LIM.html">← M3 · Array Numerici, Associativi e Funzioni Moderne PHP 8</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../05_M5_Cookie_Sessioni_e_RBAC/M5_LIM.html">M5 · Stato su HTTP: Cookie, Sessioni Server e Autenticazione RBAC →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+function mountExerciseGenerator(rootId, buildExercise) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  let level = 'base';
+  let current = null;
+  let lastKey = '';
+  const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+  const qEl = root.querySelector('[data-role="question"]');
+  const badgeEl = root.querySelector('[data-role="level-badge"]');
+  const hintBox = root.querySelector('[data-role="hint-box"]');
+  const solBox = root.querySelector('[data-role="solution-box"]');
+  const ansInput = root.querySelector('[data-role="answer"]');
+  const fbEl = root.querySelector('[data-role="feedback"]');
+  const solBtn = root.querySelector('[data-action="solution"]');
+
+  function nextExercise() {
+    let candidate = null;
+    for (let tries = 0; tries < 6; tries++) {
+      candidate = buildExercise(level);
+      if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+    }
+    current = candidate;
+    const [lbl, cls] = levelLabels[level];
+    badgeEl.textContent = lbl;
+    badgeEl.className = 'pill ' + cls;
+    qEl.innerHTML = current.questionHtml;
+    hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+    solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+    hintBox.classList.add('is-hidden');
+    solBox.classList.add('is-hidden');
+    if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+    if (ansInput) ansInput.value = '';
+    if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+  }
+
+  root.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      level = btn.dataset.level;
+      nextExercise();
+    });
+  });
+  root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+  root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+  solBtn?.addEventListener('click', () => {
+    const hidden = solBox.classList.toggle('is-hidden');
+    solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+  });
+  root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+    if (!current || !ansInput || !fbEl) return;
+    const raw = ansInput.value.trim();
+    if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+    const ok = typeof current.expected === 'function' ? current.expected(raw) : raw.toLowerCase() === String(current.expected).toLowerCase();
+    fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+    fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+  });
+  nextExercise();
+}
+
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function buildExercise(level) {
+  if (level === 'base') {
+    const actions = [
+      { desc: 'filtrare il catalogo per categoria e condividere il link', ans: 'GET', why: 'Operazione di sola lettura e condivisibile come URL.' },
+      { desc: 'inviare email e password nella pagina di login', ans: 'POST', why: 'Le credenziali non devono mai comparire nell’URL.' },
+      { desc: 'caricare la foto di un nuovo prodotto dal pannello admin', ans: 'POST', why: 'L’upload richiede POST con enctype="multipart/form-data".' },
+      { desc: 'cercare una parola chiave nella barra di ricerca prodotti', ans: 'GET', why: 'La ricerca è idempotente e salvabile nei preferiti.' }
+    ];
+    const p = actions[rnd(0, actions.length - 1)];
+    return {
+      questionHtml: `Quale metodo HTTP (<code>GET</code> o <code>POST</code>) devi usare per <strong>${p.desc}</strong>?`,
+      hintHtml: `Chiediti se l'operazione legge soltanto (idempotente) oppure invia dati sensibili / modifica lo stato sul server.`,
+      solutionHtml: `Risposta corretta: <strong>${p.ans}</strong>.<br>${p.why}`,
+      expected: p.ans
+    };
+  }
+  if (level === 'inter') {
+    const inputs = [
+      { raw: String(rnd(1, 50)), filter: 'FILTER_VALIDATE_INT', ans: 'valido', detail: 'È un numero intero valido.' },
+      { raw: '12.5abc', filter: 'FILTER_VALIDATE_INT', ans: 'false', detail: 'Contiene caratteri non numerici: filter_var restituisce false.' },
+      { raw: 'anna@scuola.it', filter: 'FILTER_VALIDATE_EMAIL', ans: 'valido', detail: 'Rispetta la sintassi email.' },
+      { raw: 'anna.scuola.it', filter: 'FILTER_VALIDATE_EMAIL', ans: 'false', detail: 'Manca la chiocciola @: restituisce false.' }
+    ];
+    const p = inputs[rnd(0, inputs.length - 1)];
+    return {
+      questionHtml: `Cosa succede eseguendo <code>filter_var('${p.raw}', ${p.filter})</code>? Scrivi <code>valido</code> oppure <code>false</code>.`,
+      hintHtml: `I filtri <code>FILTER_VALIDATE_*</code> restituiscono il valore se valido, oppure <code>false</code> se non rispetta il formato.`,
+      solutionHtml: `${p.detail}<br>Esito atteso: <strong>${p.ans}</strong>.`,
+      expected: p.ans
+    };
+  }
+  const maxMb = rnd(1, 4);
+  const maxBytes = maxMb * 1_000_000;
+  const sizeKb = rnd(500, 5000);
+  const sizeBytes = sizeKb * 1000;
+  const mimes = [
+    { mime: 'image/png', ok: true },
+    { mime: 'image/jpeg', ok: true },
+    { mime: 'text/x-php', ok: false },
+    { mime: 'application/x-sh', ok: false }
+  ];
+  const pick = mimes[rnd(0, mimes.length - 1)];
+  const accepted = pick.ok && sizeBytes <= maxBytes;
+  return {
+    questionHtml: `Policy upload: solo <code>image/jpeg</code> o <code>image/png</code>, max <strong>${maxMb} MB</strong> (${maxBytes} byte).<br>Arriva un file di <strong>${sizeKb} KB</strong> con MIME rilevato da <code>finfo</code>: <code>${pick.mime}</code>.<br>Viene <code>accettato</code> o <code>rifiutato</code>?`,
+    hintHtml: `Devono essere vere entrambe le condizioni: peso ≤ ${maxMb * 1000} KB e MIME nella whitelist.`,
+    solutionHtml: `Peso: ${sizeKb} KB ${sizeBytes <= maxBytes ? '≤' : '>'} ${maxMb * 1000} KB.<br>MIME <code>${pick.mime}</code>: ${pick.ok ? 'ammesso' : 'vietato'}.<br>Esito: <strong>${accepted ? 'accettato' : 'rifiutato'}</strong>.`,
+    expected: accepted ? 'accettato' : 'rifiutato'
+  };
+}
+
+mountExerciseGenerator('exGenMain', buildExercise);
+</script>
+</body>
+</html>
