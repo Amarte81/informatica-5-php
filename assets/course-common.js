@@ -274,6 +274,43 @@
     });
   }
 
+  /* ----------------------------------------------------------------------
+     6. TABELLE RESPONSIVE CON SCORRIMENTO ORIZZONTALE INTERNO ALLA CARD
+     ---------------------------------------------------------------------- */
+  function initResponsiveTables() {
+    const wraps = [];
+    document.querySelectorAll('table.clean-table').forEach((table) => {
+      if (table.parentElement && table.parentElement.classList.contains('table-scroll-wrap')) {
+        return;
+      }
+      const hint = document.createElement('div');
+      hint.className = 'table-scroll-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = '← scorri la tabella →';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll-wrap';
+      table.parentNode.insertBefore(hint, table);
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+      wraps.push({ wrap, hint });
+    });
+
+    const updateHints = () => {
+      wraps.forEach(({ wrap, hint }) => {
+        const overflows = wrap.scrollWidth > wrap.clientWidth + 2;
+        hint.classList.toggle('is-visible', overflows);
+      });
+    };
+
+    updateHints();
+    window.addEventListener('resize', updateHints, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(updateHints, 120));
+    document.querySelectorAll('[data-action="font-dec"], [data-action="font-inc"], [data-action="font-reset"]').forEach((btn) => {
+      btn.addEventListener('click', () => setTimeout(updateHints, 50));
+    });
+  }
+
   /* Espone le funzioni globali usate dagli HTML dei corsi */
   window.show = showSlide;
   window.go = goSlide;
@@ -287,5 +324,6 @@
     initMobileNav();
     initDeck();
     initInteractivePrompts();
+    initResponsiveTables();
   });
 })();
