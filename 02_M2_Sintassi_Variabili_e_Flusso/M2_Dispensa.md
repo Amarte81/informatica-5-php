@@ -71,19 +71,28 @@ Per inviare testo o codice HTML alla pagina si usa il costrutto **`echo`** (non 
 $nome = "Mouse";
 $prezzo = 24.90;
 
-echo "Prodotto: $nome ($prezzo €)\n"; // Interpreta $nome, $prezzo e \n
-echo 'Prodotto: $nome ($prezzo €)\n'; // Stampa letteralmente: Prodotto: $nome ($prezzo €)\n
-echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Concatenazione con il punto .
+echo "Prodotto: $nome ($prezzo €)\n";               // Stampa: Prodotto: Mouse (24.9 €) + a capo
+echo 'Prodotto: $nome ($prezzo €)\n';               // Stampa: Prodotto: $nome ($prezzo €)\n
+echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Stampa: Prodotto: Mouse (24.9 €)
 ```
 
 - **Apici doppi (`"..."`):** eseguono l'**interpolazione** delle variabili (sostituiscono `$nome` con il suo valore) e interpretano i caratteri speciali (*escape*) come `\n` (a capo) o `\t` (tabulazione).
 - **Apici singoli (`'...'`):** trattano il contenuto in modo **letterale**, senza valutare variabili né `\n`. Per inserire una variabile bisogna concatenare con il punto `.`.
 
-### 3.3 Operatori aritmetici, di confronto e null coalescing
+### 3.3 Operatori aritmetici, di confronto e funzioni stringa PHP 8
 - **Aritmetici:** `+`, `-`, `*`, `/` (produce float se serve), `%` (resto), `**` (potenza), `intdiv($a, $b)`.
-- **Confronto:** preferisci sempre `===` e `!==`; usa `<`, `<=`, `>`, `>=` e lo *spaceship* `<=>` (restituisce `-1`, `0` o `1`, utile per ordinare).
+- **Confronto:** preferisci sempre `===` e `!==`; usa `<`, `<=`, `>`, `>=` e lo *spaceship* `<=>` (confronta `$a` e `$b` e restituisce `-1` se `$a < $b`, `0` se uguali, `1` se `$a > $b`; utile per ordinare).
 - **Logici:** `&&` (AND), `||` (OR), `!` (NOT) con valutazione a corto circuito.
-- **Stringhe moderne (PHP 8):** `str_contains($nome, 'SSD')`, `str_starts_with($cod, 'PRD-')`, `str_ends_with($file, '.png')`, `trim()`, `strlen()`.
+
+**Funzioni principali sulle stringhe (PHP 8):**
+
+| Funzione | Cosa fa | Esempio e risultato |
+| :--- | :--- | :--- |
+| **`str_contains($testo, $cerca)`** | Verifica se una stringa contiene una sottostringa (*case-sensitive*) e restituisce `true` o `false`. | `str_contains('Disco SSD 1TB', 'SSD')` → `true` |
+| **`str_starts_with($testo, $prefisso)`** | Controlla se la stringa inizia con un prefisso esatto (`true` / `false`). | `str_starts_with('PRD-104', 'PRD-')` → `true` |
+| **`str_ends_with($testo, $suffisso)`** | Controlla se la stringa termina con un suffisso esatto (`true` / `false`). | `str_ends_with('foto.png', '.png')` → `true` |
+| **`trim($testo)`** | Rimuove spazi bianchi, tabulazioni e a-capo superflui all'inizio e alla fine della stringa. | `trim('  Mouse  ')` → `'Mouse'` |
+| **`strlen($testo)`** | Restituisce la lunghezza in byte della stringa. | `strlen('PHP8')` → `4` |
 
 ### 3.4 Strutture di selezione e cicli
 ```php

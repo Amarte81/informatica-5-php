@@ -8,6 +8,65 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/course-common.css">
+  <style>
+    .fn-link {
+      display: inline-block;
+      background: var(--sky-bg);
+      color: var(--sky);
+      border: 1px solid var(--sky);
+      border-radius: 6px;
+      padding: 1px 7px;
+      margin: 2px 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline dotted;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .fn-link:hover, .fn-link:focus-visible {
+      background: var(--sky);
+      color: #ffffff;
+      outline: none;
+    }
+    .fn-dialog {
+      max-width: 560px;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .fn-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+    .fn-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .fn-dialog-head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--sky);
+    }
+    .fn-dialog pre {
+      margin: 0.75rem 0;
+    }
+    .fn-dialog-out {
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      border-left: 4px solid var(--emerald);
+      font-size: 0.92rem;
+    }
+  </style>
 </head>
 <body class="page-deck" data-node-type="core">
 
@@ -99,13 +158,19 @@
         <h2>💬 <code>echo</code>, apici <code>"</code> vs <code>'</code> e stringhe</h2>
         <p class="small-note"><strong><code>echo</code></strong> stampa testo o HTML in output senza bisogno di parentesi.</p>
         <pre><code>$nome = "Mouse";
-echo "Articolo: $nome\n"; // Interpola $nome e \n
-echo 'Articolo: $nome\n'; // Testo letterale!
-echo 'Articolo: ' . $nome; // Concatenazione con .</code></pre>
+echo "Articolo: $nome\n";  // Stampa: Articolo: Mouse (+ a capo)
+echo 'Articolo: $nome\n';  // Stampa: Articolo: $nome\n
+echo 'Articolo: ' . $nome; // Stampa: Articolo: Mouse</code></pre>
         <ul>
           <li><strong><code>"..."</code> (doppi):</strong> valutano variabili e sequenze come <code>\n</code>.</li>
           <li><strong><code>'...'</code> (singoli):</strong> testo letterale; per unire variabili si usa <code>.</code>.</li>
-          <li><strong>PHP 8:</strong> <code>str_contains()</code>, <code>str_starts_with()</code>, <code>str_ends_with()</code>, <code>trim()</code>, <code>&lt;=&gt;</code>.</li>
+          <li><strong>Funzioni (clicca per dettagli):</strong>
+            <button type="button" class="fn-link" data-fn="str_contains">str_contains()</button>
+            <button type="button" class="fn-link" data-fn="str_starts_with">str_starts_with()</button>
+            <button type="button" class="fn-link" data-fn="str_ends_with">str_ends_with()</button>
+            <button type="button" class="fn-link" data-fn="trim">trim()</button>
+            <button type="button" class="fn-link" data-fn="spaceship">&lt;=&gt;</button>
+          </li>
         </ul>
       </div>
     </div>
@@ -379,6 +444,75 @@ function buildExercise(level) {
 }
 
 mountExerciseGenerator('exGenMain', buildExercise);
+
+const fnDocs = {
+  str_contains: {
+    title: 'str_contains($testo, $cerca)',
+    desc: 'Introdotta in PHP 8.0, verifica se una stringa contiene una determinata sottostringa (distingue maiuscole e minuscole) e restituisce un booleano (true o false).',
+    code: `$nome = "Disco SSD 1TB";\nvar_dump(str_contains($nome, "SSD"));`,
+    out: 'Risultato: <code>bool(true)</code> (se cercassi <code>"ssd"</code> darebbe <code>false</code>).'
+  },
+  str_starts_with: {
+    title: 'str_starts_with($testo, $prefisso)',
+    desc: 'Introdotta in PHP 8.0, controlla se una stringa inizia esattamente con il prefisso indicato (case-sensitive). Utile per validare codici articolo o URL.',
+    code: `$cod = "PRD-104";\nvar_dump(str_starts_with($cod, "PRD-"));`,
+    out: 'Risultato: <code>bool(true)</code>.'
+  },
+  str_ends_with: {
+    title: 'str_ends_with($testo, $suffisso)',
+    desc: 'Introdotta in PHP 8.0, controlla se una stringa termina esattamente con il suffisso indicato (case-sensitive). Molto usata per controllare estensioni di file.',
+    code: `$file = "foto_mouse.png";\nvar_dump(str_ends_with($file, ".png"));`,
+    out: 'Risultato: <code>bool(true)</code>.'
+  },
+  trim: {
+    title: 'trim($testo)',
+    desc: 'Rimuove spazi bianchi, tabulazioni e ritorni a capo superflui all’inizio e alla fine di una stringa. Fondamentale per pulire gli input inseriti nei form.',
+    code: `$input = "  Mouse Ottico  ";\necho "[" . trim($input) . "]";`,
+    out: 'Stampa: <code>[Mouse Ottico]</code>.'
+  },
+  spaceship: {
+    title: '$a <=> $b (Operatore Spaceship)',
+    desc: 'Confronta due valori e restituisce -1 se il primo è minore, 0 se sono uguali, 1 se il primo è maggiore. Molto comodo nelle funzioni di ordinamento (es. usort).',
+    code: `echo (10 <=> 20) . ", ";\necho (20 <=> 20) . ", ";\necho (30 <=> 20);`,
+    out: 'Stampa: <code>-1, 0, 1</code>.'
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const fnModal = document.getElementById('fnModal');
+  if (!fnModal) return;
+  const titleEl = document.getElementById('fnModalTitle');
+  const descEl = document.getElementById('fnModalDesc');
+  const codeEl = document.getElementById('fnModalCode');
+  const outEl = document.getElementById('fnModalOut');
+
+  document.querySelectorAll('.fn-link[data-fn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const info = fnDocs[btn.dataset.fn];
+      if (!info) return;
+      titleEl.textContent = info.title;
+      descEl.textContent = info.desc;
+      codeEl.textContent = info.code;
+      outEl.innerHTML = info.out;
+      fnModal.showModal();
+    });
+  });
+
+  document.getElementById('fnModalClose')?.addEventListener('click', () => fnModal.close());
+  fnModal.addEventListener('click', (e) => {
+    if (e.target === fnModal) fnModal.close();
+  });
+});
 </script>
+
+<dialog id="fnModal" class="fn-dialog" aria-labelledby="fnModalTitle">
+  <div class="fn-dialog-head">
+    <h3 id="fnModalTitle"></h3>
+    <button type="button" class="btn btn-sm" id="fnModalClose" aria-label="Chiudi finestra">✕ Chiudi</button>
+  </div>
+  <p id="fnModalDesc"></p>
+  <pre><code id="fnModalCode"></code></pre>
+  <div class="fn-dialog-out" id="fnModalOut"></div>
+</dialog>
 </body>
 </html>
