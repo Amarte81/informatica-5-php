@@ -79,11 +79,6 @@ echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Stampa: Prodotto: Mouse
 - **Apici doppi (`"..."`):** eseguono l'**interpolazione** delle variabili (sostituiscono `$nome` con il suo valore) e interpretano i caratteri speciali (*escape*) come `\n` (a capo) o `\t` (tabulazione).
 - **Apici singoli (`'...'`):** trattano il contenuto in modo **letterale**, senza valutare variabili né `\n`. Per inserire una variabile bisogna concatenare con il punto `.`.
 
-### 3.3 Operatori aritmetici, di confronto e funzioni stringa PHP 8
-- **Aritmetici:** `+`, `-`, `*`, `/` (produce float se serve), `%` (resto), `**` (potenza), `intdiv($a, $b)`.
-- **Confronto:** preferisci sempre `===` e `!==`; usa `<`, `<=`, `>`, `>=` e lo *spaceship* `<=>` (confronta `$a` e `$b` e restituisce `-1` se `$a < $b`, `0` se uguali, `1` se `$a > $b`; utile per ordinare).
-- **Logici:** `&&` (AND), `||` (OR), `!` (NOT) con valutazione a corto circuito.
-
 **Funzioni principali sulle stringhe (PHP 8):**
 
 | Funzione | Cosa fa | Esempio e risultato |
@@ -93,6 +88,38 @@ echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Stampa: Prodotto: Mouse
 | **`str_ends_with($testo, $suffisso)`** | Controlla se la stringa termina con un suffisso esatto (`true` / `false`). | `str_ends_with('foto.png', '.png')` → `true` |
 | **`trim($testo)`** | Rimuove spazi bianchi, tabulazioni e a-capo superflui all'inizio e alla fine della stringa. | `trim('  Mouse  ')` → `'Mouse'` |
 | **`strlen($testo)`** | Restituisce la lunghezza in byte della stringa. | `strlen('PHP8')` → `4` |
+
+### 3.3 Operatori aritmetici, booleani e di confronto
+
+Prima di scrivere una condizione `if`, occorre conoscere gli operatori con cui si eseguono calcoli e si costruiscono espressioni vere (`true`) o false (`false`).
+
+#### 1. Operatori aritmetici principali
+| Operatore | Significato | Esempio e risultato |
+| :--- | :--- | :--- |
+| `+`, `-`, `*`, `/` | Somma, sottrazione, moltiplicazione, divisione decimale | `7 / 2` → `3.5` |
+| `%` | Resto della divisione intera (modulo) | `7 % 2` → `1` |
+| `**` | Elevamento a potenza | `2 ** 3` → `8` |
+| `intdiv($a, $b)` | Quoziente intero della divisione | `intdiv(7, 2)` → `3` |
+
+#### 2. Operatori booleani (logici) principali
+Combinano o invertono valori booleani (`true` / `false`) con valutazione a corto circuito:
+
+| Operatore | Nome | Regola pratica | Esempio |
+| :--- | :--- | :--- | :--- |
+| **`&&`** | **AND** | Vero solo se **entrambe** le condizioni sono vere | `true && false` → `false` |
+| **`||`** | **OR** | Vero se **almeno una** condizione è vera | `true || false` → `true` |
+| **`!`** | **NOT** | Inverte il valore booleano | `!true` → `false` |
+
+#### 3. Operatori di confronto (base per `if` e `while`)
+Confrontano due valori e restituiscono un booleano (`true` o `false`), oppure un intero con `<=>`:
+
+| Operatore | Significato | Esempio e risultato |
+| :--- | :--- | :--- |
+| **`===`** / **`!==`** | Uguale / diverso per **valore e tipo** (sempre consigliati) | `"5" === 5` → `false` |
+| **`==`** / **`!=`** | Confronto debole con conversione automatica (da evitare) | `"5" == 5` → `true` |
+| **`<`**, **`<=`**, **`>`**, **`>=`** | Minore, minore o uguale, maggiore, maggiore o uguale | `120 >= 100` → `true` |
+| **`<=>`** | *Spaceship*: restituisce `-1` (`$a < $b`), `0` (uguali), `1` (`$a > $b`) | `10 <=> 20` → `-1` |
+| **`??`** | *Null coalescing*: usa il valore di destra se il sinistro manca o è `null` | `$_GET['citta'] ?? 'Catania'` |
 
 ### 3.4 Strutture di selezione e cicli
 ```php
