@@ -64,13 +64,28 @@ Ogni variabile inizia con `$` ed è *case-sensitive* (`$prezzo` è diversa da `$
 | **Booleano (`bool`)** | `$disponibile = true;` | Valori `true` o `false`. |
 | **Costante (`const`)** | `const IVA = 0.22;` | Valore fisso senza `$`, scritto in MAIUSCOLO. |
 
-### 3.2 Operatori aritmetici, di confronto e null coalescing
+### 3.2 Output con `echo` e differenza tra `"` e `'`
+Per inviare testo o codice HTML alla pagina si usa il costrutto **`echo`** (non è una funzione obbligatoria con parentesi: si scrive direttamente `echo ...;`).
+
+```php
+$nome = "Mouse";
+$prezzo = 24.90;
+
+echo "Prodotto: $nome ($prezzo €)\n"; // Interpreta $nome, $prezzo e \n
+echo 'Prodotto: $nome ($prezzo €)\n'; // Stampa letteralmente: Prodotto: $nome ($prezzo €)\n
+echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Concatenazione con il punto .
+```
+
+- **Apici doppi (`"..."`):** eseguono l'**interpolazione** delle variabili (sostituiscono `$nome` con il suo valore) e interpretano i caratteri speciali (*escape*) come `\n` (a capo) o `\t` (tabulazione).
+- **Apici singoli (`'...'`):** trattano il contenuto in modo **letterale**, senza valutare variabili né `\n`. Per inserire una variabile bisogna concatenare con il punto `.`.
+
+### 3.3 Operatori aritmetici, di confronto e null coalescing
 - **Aritmetici:** `+`, `-`, `*`, `/` (produce float se serve), `%` (resto), `**` (potenza), `intdiv($a, $b)`.
 - **Confronto:** preferisci sempre `===` e `!==`; usa `<`, `<=`, `>`, `>=` e lo *spaceship* `<=>` (restituisce `-1`, `0` o `1`, utile per ordinare).
 - **Logici:** `&&` (AND), `||` (OR), `!` (NOT) con valutazione a corto circuito.
 - **Stringhe moderne (PHP 8):** `str_contains($nome, 'SSD')`, `str_starts_with($cod, 'PRD-')`, `str_ends_with($file, '.png')`, `trim()`, `strlen()`.
 
-### 3.3 Strutture di selezione e cicli
+### 3.4 Strutture di selezione e cicli
 ```php
 <?php
 declare(strict_types=1);

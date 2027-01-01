@@ -96,13 +96,16 @@
         </table>
       </div>
       <div class="card soft-card">
-        <h2>🔍 Funzioni stringa PHP 8</h2>
+        <h2>💬 <code>echo</code>, apici <code>"</code> vs <code>'</code> e stringhe</h2>
+        <p class="small-note"><strong><code>echo</code></strong> stampa testo o HTML in output senza bisogno di parentesi.</p>
+        <pre><code>$nome = "Mouse";
+echo "Articolo: $nome\n"; // Interpola $nome e \n
+echo 'Articolo: $nome\n'; // Testo letterale!
+echo 'Articolo: ' . $nome; // Concatenazione con .</code></pre>
         <ul>
-          <li><strong><code>str_contains($nome, 'SSD')</code>:</strong> verifica se la sottostringa è presente.</li>
-          <li><strong><code>str_starts_with($cod, 'PRD-')</code>:</strong> controlla il prefisso.</li>
-          <li><strong><code>str_ends_with($file, '.png')</code>:</strong> controlla il suffisso.</li>
-          <li><strong><code>trim($testo)</code>:</strong> rimuove spazi inutili all'inizio e alla fine.</li>
-          <li><strong><code>$a &lt;=&gt; $b</code>:</strong> operatore spaceship (<code>-1</code>, <code>0</code>, <code>1</code>).</li>
+          <li><strong><code>"..."</code> (doppi):</strong> valutano variabili e sequenze come <code>\n</code>.</li>
+          <li><strong><code>'...'</code> (singoli):</strong> testo letterale; per unire variabili si usa <code>.</code>.</li>
+          <li><strong>PHP 8:</strong> <code>str_contains()</code>, <code>str_starts_with()</code>, <code>str_ends_with()</code>, <code>trim()</code>, <code>&lt;=&gt;</code>.</li>
         </ul>
       </div>
     </div>
