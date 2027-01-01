@@ -57,7 +57,7 @@
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo modulo serve</h2>
-        <p class="big-text">Costruisce la sintassi PHP 8 moderna con confronti stretti (<code>===</code>), operatore <code>??</code>, espressione <code>match</code> e cicli.</p>
+        <p class="big-text">Introduce le basi del linguaggio PHP 8: <strong>variabili</strong>, <strong>tipi scalari</strong>, <strong>stringhe</strong>, <strong>operatori</strong> e <strong>controllo di flusso</strong> (condizioni e cicli) per scrivere logica lato server.</p>
         <div class="efficacy-box"><strong>📊 Dato chiave:</strong> l'espressione <code>match</code> di PHP 8 usa sempre il confronto stretto <code>===</code> ed elimina il 100% dei bug da <code>break</code> dimenticato tipici di <code>switch</code>.</div>
         <p class="small-note"><strong>Prerequisiti:</strong> M1</p>
       </div>
@@ -65,9 +65,9 @@
         <h2>🧰 Strumenti e percorso delle slide</h2>
         <p><strong>Strumenti:</strong> PC con XAMPP o <code>php -S</code>, VS Code, LIM</p>
         <ol class="toc-list">
-          <li><button type="button" class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: == vs === e match</button></li>
-          <li><button type="button" class="toc-link" onclick="show(2)">Tipi scalari, stringhe e operatori PHP 8</button></li>
-          <li><button type="button" class="toc-link" onclick="show(3)">Selezione e cicli nel catalogo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(1)">Tipi scalari, costanti, stringhe e operatori PHP 8</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Selezione e cicli nel catalogo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Confronto PRIMA e DOPO: == vs ===, ?? e match</button></li>
           <li><button type="button" class="toc-link" onclick="show(4)">Generatore parametrico di esercizi</button></li>
           <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula e checklist finale</button></li>
         </ol>
@@ -75,44 +75,10 @@
     </div>
   </section>
 
-  <!-- SLIDE 2: PRIMA / DOPO -->
+  <!-- SLIDE 2: TIPI E OPERATORI -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
       <span class="badge">M2 · Slide 2 di 6</span>
-      <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
-    </div>
-    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
-    <div class="two-col">
-      <div class="card bad-card">
-        <h2>❌ PRIMA — Confronto debole `==`</h2>
-        <pre><code>$codice = "0";
-if ($codice == false) {
-    echo "Codice mancante!"; // BUG!
-}
-$citta = isset($_GET['citta'])
-    ? $_GET['citta'] : 'Catania';</code></pre>
-        <p class="small-note"><code>"0" == false</code> converte i tipi e diventa vero per errore.</p>
-      </div>
-      <div class="card ok-card">
-        <h2>✅ DOPO — `===`, `??` e `match` (PHP 8+)</h2>
-        <pre><code>$codice = "0";
-if ($codice === false) {
-    echo "Codice mancante!"; // Falso
-}
-$citta = $_GET['citta'] ?? 'Catania';
-$sconto = match ($citta) {
-    'Catania', 'Palermo' =&gt; 5,
-    default =&gt; 2,
-};</code></pre>
-        <p class="small-note">Confronto stretto, codice compatto e zero <code>break</code>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: TIPI E OPERATORI -->
-  <section class="slide" data-index="2" data-slide-type="content">
-    <div class="slide-header">
-      <span class="badge">M2 · Slide 3 di 6</span>
       <span class="meta">Tipi di dato, stringhe e operatori moderni</span>
     </div>
     <h1 class="slide-title">Tipi scalari, costanti e stringhe PHP 8</h1>
@@ -143,10 +109,10 @@ $sconto = match ($citta) {
     </div>
   </section>
 
-  <!-- SLIDE 4: SELEZIONE E CICLI -->
-  <section class="slide" data-index="3" data-slide-type="content">
+  <!-- SLIDE 3: SELEZIONE E CICLI -->
+  <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 4 di 6</span>
+      <span class="badge">M2 · Slide 3 di 6</span>
       <span class="meta">Controllo di flusso su Catalogo &amp; Ordini</span>
     </div>
     <h1 class="slide-title">Condizioni `if` / `match` e cicli `for` / `while`</h1>
@@ -170,6 +136,40 @@ for ($qta = 1; $qta &lt;= 5; $qta++) {
           <li><strong><code>for</code>:</strong> numero di ripetizioni noto a priori.</li>
           <li><strong><code>while</code>:</strong> ripete finché una condizione resta vera.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PRIMA / DOPO -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 4 di 6</span>
+      <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Confronto debole `==`</h2>
+        <pre><code>$codice = "0";
+if ($codice == false) {
+    echo "Codice mancante!"; // BUG!
+}
+$citta = isset($_GET['citta'])
+    ? $_GET['citta'] : 'Catania';</code></pre>
+        <p class="small-note"><code>"0" == false</code> converte i tipi e diventa vero per errore.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — `===`, `??` e `match` (PHP 8+)</h2>
+        <pre><code>$codice = "0";
+if ($codice === false) {
+    echo "Codice mancante!"; // Falso
+}
+$citta = $_GET['citta'] ?? 'Catania';
+$sconto = match ($citta) {
+    'Catania', 'Palermo' =&gt; 5,
+    default =&gt; 2,
+};</code></pre>
+        <p class="small-note">Confronto stretto, codice compatto e zero <code>break</code>.</p>
       </div>
     </div>
   </section>
