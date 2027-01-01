@@ -95,7 +95,7 @@ informatica-5-php/
 
 | ID | Padre | Percorso Cartella | Titolo del Modulo | Ruolo (`type`) | Durata (min) | Prerequisiti | Generatore Esercizi | Stato | Drive Folder ID (opz.) |
 | :--- | :--- | :--- | :--- | :--- | :-: | :--- | :-: | :--- | :--- |
-| `M1` | — | `01_M1_Architettura_Web_e_Ambiente` | Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8 | `mandatory` | 45 | — | No | Pronto | `18Ajftx55LrQKFROwoUwmRJ7zNE-Z2EBY` |
+| `M1` | — | `01_M1_Architettura_Web_e_Ambiente` | Architettura Web, Stack LAMP/XAMPP e Primo Script PHP 8 | `mandatory` | 45 | HTML5 | No | Pronto | `18Ajftx55LrQKFROwoUwmRJ7zNE-Z2EBY` |
 | `M2` | — | `02_M2_Sintassi_Variabili_e_Flusso` | Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso | `core` | 60 | `M1` | Sì | Pronto | `1A2I2bguStwGW4G5Xo6T3Tgf3SJFL9SRq` |
 | `M3` | — | `03_M3_Array_e_Funzioni_PHP8` | Array Numerici, Associativi e Funzioni Moderne PHP 8 | `core` | 60 | `M2` | Sì | Pronto | `1-9-SruG8ywU9XyVCATMYKauRLbW00bWc` |
 | `M4` | — | `04_M4_Form_HTML5_GET_POST_Upload` | Form HTML5, Metodi GET/POST, Validazione e Upload di File | `core` | 60 | `M3` | Sì | Pronto | `1PX3n5Hqa3XXEr8oXkPGCQLZfRWPxCUGn` |
