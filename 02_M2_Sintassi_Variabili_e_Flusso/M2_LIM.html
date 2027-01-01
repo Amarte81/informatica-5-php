@@ -124,11 +124,12 @@
         <p><strong>Strumenti:</strong> PC con XAMPP o <code>php -S</code>, VS Code, LIM</p>
         <ol class="toc-list">
           <li><button type="button" class="toc-link" onclick="show(1)">Tipi scalari, costanti, echo e stringhe PHP 8</button></li>
-          <li><button type="button" class="toc-link" onclick="show(2)">Operatori aritmetici, booleani e di confronto</button></li>
-          <li><button type="button" class="toc-link" onclick="show(3)">Selezione (if, match) e cicli nel catalogo</button></li>
-          <li><button type="button" class="toc-link" onclick="show(4)">Confronto PRIMA e DOPO: == vs ===, ?? e match</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Generatore parametrico di esercizi</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio d'aula e checklist finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Operatori aritmetici e operatori logici</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Operatori booleani bit a bit e di confronto</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Selezione (if, match) e cicli nel catalogo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Confronto PRIMA e DOPO: == vs ===, ?? e match</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Laboratorio d'aula e checklist finale</button></li>
         </ol>
       </div>
     </div>
@@ -137,7 +138,7 @@
   <!-- SLIDE 2: TIPI, ECHO E STRINGHE -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 2 di 7</span>
+      <span class="badge">M2 · Slide 2 di 8</span>
       <span class="meta">Tipi di dato, output con echo e stringhe</span>
     </div>
     <h1 class="slide-title">Tipi scalari, costanti e stringhe PHP 8</h1>
@@ -177,48 +178,87 @@ echo 'Articolo: ' . $nome; // Stampa: Articolo: Mouse</code></pre>
     </div>
   </section>
 
-  <!-- SLIDE 3: OPERATORI ARITMETICI, BOOLEANI E DI CONFRONTO -->
+  <!-- SLIDE 3: OPERATORI ARITMETICI E LOGICI -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 3 di 7</span>
-      <span class="meta">Operatori: prerequisito per condizioni if e cicli</span>
+      <span class="badge">M2 · Slide 3 di 8</span>
+      <span class="meta">Calcoli numerici e combinazione di condizioni</span>
     </div>
-    <h1 class="slide-title">Operatori aritmetici, booleani e di confronto</h1>
+    <h1 class="slide-title">Operatori aritmetici e operatori logici</h1>
     <div class="two-col">
       <div class="card">
-        <h2>➕ Operatori aritmetici e booleani</h2>
+        <h2>➕ Operatori aritmetici</h2>
         <table class="clean-table">
-          <thead><tr><th>Categoria</th><th>Operatori</th><th>Esempio e risultato</th></tr></thead>
+          <thead><tr><th>Operatore</th><th>Significato</th><th>Esempio</th></tr></thead>
           <tbody>
-            <tr><td><strong>Aritmetici</strong></td><td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td><td><code>7 / 2</code> → <code>3.5</code></td></tr>
-            <tr><td><strong>Resto / Potenza</strong></td><td><code>%</code> <code>**</code> <code>intdiv()</code></td><td><code>7 % 2</code> → <code>1</code> · <code>2 ** 3</code> → <code>8</code></td></tr>
-            <tr><td><strong>AND logico</strong></td><td><code>&amp;&amp;</code></td><td><code>true &amp;&amp; false</code> → <code>false</code> (entrambe vere)</td></tr>
-            <tr><td><strong>OR logico</strong></td><td><code>||</code></td><td><code>true || false</code> → <code>true</code> (almeno una vera)</td></tr>
-            <tr><td><strong>NOT logico</strong></td><td><code>!</code></td><td><code>!true</code> → <code>false</code> (inverte)</td></tr>
+            <tr><td><code>+</code></td><td>Addizione (somma)</td><td><code>10 + 5</code> → <code>15</code></td></tr>
+            <tr><td><code>-</code></td><td>Sottrazione (differenza)</td><td><code>10 - 5</code> → <code>5</code></td></tr>
+            <tr><td><code>*</code></td><td>Moltiplicazione (prodotto)</td><td><code>4 * 3</code> → <code>12</code></td></tr>
+            <tr><td><code>/</code></td><td>Divisione decimale</td><td><code>7 / 2</code> → <code>3.5</code></td></tr>
+            <tr><td><code>%</code></td><td>Modulo (resto intero)</td><td><code>7 % 2</code> → <code>1</code></td></tr>
+            <tr><td><code>**</code></td><td>Elevamento a potenza</td><td><code>2 ** 3</code> → <code>8</code></td></tr>
+            <tr><td><code>intdiv()</code></td><td>Quoziente intero</td><td><code>intdiv(7, 2)</code> → <code>3</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔀 Operatori logici (su <code>true</code> / <code>false</code>)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Operatore</th><th>Spiegazione</th><th>Esempio</th></tr></thead>
+          <tbody>
+            <tr><td><code>&amp;&amp;</code> (AND)</td><td>Vero solo se <strong>entrambe</strong> le condizioni sono vere</td><td><code>true &amp;&amp; false</code> → <code>false</code></td></tr>
+            <tr><td><code>||</code> (OR)</td><td>Vero se <strong>almeno una</strong> condizione è vera</td><td><code>true || false</code> → <code>true</code></td></tr>
+            <tr><td><code>!</code> (NOT)</td><td>Inverte il valore di verità</td><td><code>!true</code> → <code>false</code></td></tr>
+            <tr><td><code>xor</code> (XOR)</td><td>Vero se <strong>esattamente una</strong> è vera (non entrambe)</td><td><code>true xor true</code> → <code>false</code></td></tr>
+          </tbody>
+        </table>
+        <p class="small-note"><code>&amp;&amp;</code> e <code>||</code> usano la valutazione a corto circuito e hanno precedenza maggiore rispetto alle parole chiave <code>and</code> / <code>or</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: OPERATORI BOOLEANI BIT A BIT E DI CONFRONTO -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">M2 · Slide 4 di 8</span>
+      <span class="meta">Algebra booleana sui bit e confronti (base per if)</span>
+    </div>
+    <h1 class="slide-title">Operatori booleani bit a bit e operatori di confronto</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⚙️ Operatori booleani bit a bit (<code>6=110₂</code>, <code>3=011₂</code>)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Operatore</th><th>Spiegazione</th><th>Esempio</th></tr></thead>
+          <tbody>
+            <tr><td><code>&amp;</code> (AND)</td><td>Bit a <code>1</code> se <strong>entrambi</strong> i bit sono <code>1</code></td><td><code>6 &amp; 3</code> → <code>2</code> (<code>010₂</code>)</td></tr>
+            <tr><td><code>|</code> (OR)</td><td>Bit a <code>1</code> se <strong>almeno un</strong> bit è <code>1</code></td><td><code>6 | 3</code> → <code>7</code> (<code>111₂</code>)</td></tr>
+            <tr><td><code>^</code> (XOR)</td><td>Bit a <code>1</code> se i due bit sono <strong>diversi</strong></td><td><code>6 ^ 3</code> → <code>5</code> (<code>101₂</code>)</td></tr>
+            <tr><td><code>~</code> (NOT)</td><td>Inverte tutti i bit (complemento a 1)</td><td><code>~5</code> → <code>-6</code></td></tr>
+            <tr><td><code>&lt;&lt;</code> / <code>&gt;&gt;</code></td><td>Scorrimento bit a sinistra (×2ⁿ) o destra (÷2ⁿ)</td><td><code>3 &lt;&lt; 1</code> → <code>6</code></td></tr>
           </tbody>
         </table>
       </div>
       <div class="card soft-card">
         <h2>⚖️ Operatori di confronto (usati in <code>if</code>)</h2>
         <table class="clean-table">
-          <thead><tr><th>Operatore</th><th>Significato</th><th>Esempio</th></tr></thead>
+          <thead><tr><th>Operatore</th><th>Spiegazione</th><th>Esempio</th></tr></thead>
           <tbody>
             <tr><td><code>===</code> / <code>!==</code></td><td>Uguale / diverso per <strong>valore e tipo</strong></td><td><code>"5" === 5</code> → <code>false</code></td></tr>
-            <tr><td><code>==</code> / <code>!=</code></td><td>Confronto debole (<em>evitare</em>)</td><td><code>"5" == 5</code> → <code>true</code></td></tr>
-            <tr><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>Minore, maggiore (o uguale)</td><td><code>120 &gt;= 100</code> → <code>true</code></td></tr>
-            <tr><td><code>&lt;=&gt;</code></td><td>Spaceship (ordina)</td><td><code>10 &lt;=&gt; 20</code> → <code>-1</code></td></tr>
-            <tr><td><code>??</code></td><td>Null coalescing (default se <code>null</code>)</td><td><code>$c ?? 'Catania'</code></td></tr>
+            <tr><td><code>==</code> / <code>!=</code></td><td>Confronto debole con conversione (<em>evitare</em>)</td><td><code>"5" == 5</code> → <code>true</code></td></tr>
+            <tr><td><code>&lt;</code> / <code>&lt;=</code></td><td>Minore / minore o uguale</td><td><code>5 &lt;= 5</code> → <code>true</code></td></tr>
+            <tr><td><code>&gt;</code> / <code>&gt;=</code></td><td>Maggiore / maggiore o uguale</td><td><code>120 &gt;= 100</code> → <code>true</code></td></tr>
+            <tr><td><code>&lt;=&gt;</code></td><td>Spaceship: <code>-1</code>, <code>0</code> o <code>1</code></td><td><code>10 &lt;=&gt; 20</code> → <code>-1</code></td></tr>
+            <tr><td><code>??</code></td><td>Null coalescing: default se <code>null</code>/assente</td><td><code>$c ?? 'Catania'</code></td></tr>
           </tbody>
         </table>
-        <p class="small-note">Ogni confronto restituisce un <code>bool</code> (<code>true</code>/<code>false</code>) che puoi combinare con <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> dentro <code>if</code>.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: SELEZIONE E CICLI -->
-  <section class="slide" data-index="3" data-slide-type="content">
+  <!-- SLIDE 5: SELEZIONE E CICLI -->
+  <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 4 di 7</span>
+      <span class="badge">M2 · Slide 5 di 8</span>
       <span class="meta">Controllo di flusso su Catalogo &amp; Ordini</span>
     </div>
     <h1 class="slide-title">Condizioni `if` / `match` e cicli `for` / `while`</h1>
@@ -246,10 +286,10 @@ for ($qta = 1; $qta &lt;= 5; $qta++) {
     </div>
   </section>
 
-  <!-- SLIDE 5: PRIMA / DOPO -->
-  <section class="slide" data-index="4" data-slide-type="content">
+  <!-- SLIDE 6: PRIMA / DOPO -->
+  <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 5 di 7</span>
+      <span class="badge">M2 · Slide 6 di 8</span>
       <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
     </div>
     <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
@@ -280,10 +320,10 @@ $sconto = match ($citta) {
     </div>
   </section>
 
-  <!-- SLIDE 6: GENERATORE PARAMETRICO -->
-  <section class="slide" data-index="5" data-slide-type="content">
+  <!-- SLIDE 7: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="6" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 6 di 7</span>
+      <span class="badge">M2 · Slide 7 di 8</span>
       <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
     </div>
     <h1 class="slide-title">Allenamento guidato: calcoli, tipi e operatori PHP 8</h1>
@@ -320,10 +360,10 @@ $sconto = match ($citta) {
     </div>
   </section>
 
-  <!-- SLIDE 7: CHECKLIST FINALE -->
-  <section class="slide" data-index="6" data-slide-type="checklist">
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">M2 · Slide 7 di 7</span>
+      <span class="badge">M2 · Slide 8 di 8</span>
       <span class="meta">Variabili, Tipi, Operatori, Stringhe e Controllo di Flusso</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -347,7 +387,7 @@ $sconto = match ($citta) {
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>

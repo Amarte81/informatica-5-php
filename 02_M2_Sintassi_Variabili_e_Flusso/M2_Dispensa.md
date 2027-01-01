@@ -89,37 +89,58 @@ echo 'Prodotto: ' . $nome . ' (' . $prezzo . ' €)'; // Stampa: Prodotto: Mouse
 | **`trim($testo)`** | Rimuove spazi bianchi, tabulazioni e a-capo superflui all'inizio e alla fine della stringa. | `trim('  Mouse  ')` → `'Mouse'` |
 | **`strlen($testo)`** | Restituisce la lunghezza in byte della stringa. | `strlen('PHP8')` → `4` |
 
-### 3.3 Operatori aritmetici, booleani e di confronto
+### 3.3 Operatori aritmetici, logici, booleani bit a bit e di confronto
 
-Prima di scrivere una condizione `if`, occorre conoscere gli operatori con cui si eseguono calcoli e si costruiscono espressioni vere (`true`) o false (`false`).
+Prima di scrivere una condizione `if`, occorre conoscere gli operatori con cui si eseguono calcoli, si combinano condizioni logiche, si applicano operazioni booleane sui singoli bit e si confrontano valori.
 
-#### 1. Operatori aritmetici principali
-| Operatore | Significato | Esempio e risultato |
-| :--- | :--- | :--- |
-| `+`, `-`, `*`, `/` | Somma, sottrazione, moltiplicazione, divisione decimale | `7 / 2` → `3.5` |
-| `%` | Resto della divisione intera (modulo) | `7 % 2` → `1` |
-| `**` | Elevamento a potenza | `2 ** 3` → `8` |
-| `intdiv($a, $b)` | Quoziente intero della divisione | `intdiv(7, 2)` → `3` |
-
-#### 2. Operatori booleani (logici) principali
-Combinano o invertono valori booleani (`true` / `false`) con valutazione a corto circuito:
-
-| Operatore | Nome | Regola pratica | Esempio |
+#### 1. Operatori aritmetici
+| Operatore | Nome | Spiegazione | Esempio e risultato |
 | :--- | :--- | :--- | :--- |
-| **`&&`** | **AND** | Vero solo se **entrambe** le condizioni sono vere | `true && false` → `false` |
-| **`||`** | **OR** | Vero se **almeno una** condizione è vera | `true || false` → `true` |
-| **`!`** | **NOT** | Inverte il valore booleano | `!true` → `false` |
+| **`+`** | Addizione | Somma due valori numerici | `10 + 5` → `15` |
+| **`-`** | Sottrazione | Calcola la differenza tra due numeri | `10 - 5` → `5` |
+| **`*`** | Moltiplicazione | Calcola il prodotto tra due numeri | `4 * 3` → `12` |
+| **`/`** | Divisione | Divisione esatta (restituisce `float` se non divisibile) | `7 / 2` → `3.5` |
+| **`%`** | Modulo (resto) | Restituisce il resto della divisione intera | `7 % 2` → `1` |
+| **`**`** | Potenza | Eleva la base all'esponente | `2 ** 3` → `8` |
+| **`intdiv($a, $b)`** | Divisione intera | Restituisce solo il quoziente intero | `intdiv(7, 2)` → `3` |
 
-#### 3. Operatori di confronto (base per `if` e `while`)
-Confrontano due valori e restituiscono un booleano (`true` o `false`), oppure un intero con `<=>`:
+#### 2. Operatori logici
+Operano su valori o espressioni di verità (`true` / `false`) per costruire condizioni composte (`&&` e `||` usano la valutazione a corto circuito e hanno precedenza più alta rispetto alle varianti `and` / `or`):
 
-| Operatore | Significato | Esempio e risultato |
-| :--- | :--- | :--- |
-| **`===`** / **`!==`** | Uguale / diverso per **valore e tipo** (sempre consigliati) | `"5" === 5` → `false` |
-| **`==`** / **`!=`** | Confronto debole con conversione automatica (da evitare) | `"5" == 5` → `true` |
-| **`<`**, **`<=`**, **`>`**, **`>=`** | Minore, minore o uguale, maggiore, maggiore o uguale | `120 >= 100` → `true` |
-| **`<=>`** | *Spaceship*: restituisce `-1` (`$a < $b`), `0` (uguali), `1` (`$a > $b`) | `10 <=> 20` → `-1` |
-| **`??`** | *Null coalescing*: usa il valore di destra se il sinistro manca o è `null` | `$_GET['citta'] ?? 'Catania'` |
+| Operatore | Nome | Spiegazione | Esempio e risultato |
+| :--- | :--- | :--- | :--- |
+| **`&&`** (`and`) | **AND logico** | Restituisce `true` solo se **entrambe** le condizioni sono vere | `true && false` → `false` |
+| **`||`** (`or`) | **OR logico** | Restituisce `true` se **almeno una** condizione è vera | `true || false` → `true` |
+| **`!`** | **NOT logico** | Inverte il valore di verità (`true` diventa `false` e viceversa) | `!true` → `false` |
+| **`xor`** | **XOR logico (OR esclusivo)** | Restituisce `true` se **esattamente una** delle due condizioni è vera, ma non entrambe | `true xor false` → `true`; `true xor true` → `false` |
+
+#### 3. Operatori booleani bit a bit (*bitwise*)
+Applicano le porte dell'algebra booleana **singolo bit per singolo bit** sulla rappresentazione binaria dei numeri interi (esempio con `6 = 110₂` e `3 = 011₂`):
+
+| Operatore | Nome | Spiegazione | Esempio e risultato |
+| :--- | :--- | :--- | :--- |
+| **`&`** | **AND bit a bit** | Imposta il bit a `1` solo se **entrambi** i bit corrispondenti valgono `1` | `6 & 3` (`110₂ & 011₂` = `010₂`) → `2` |
+| **`\|`** | **OR bit a bit** | Imposta il bit a `1` se **almeno uno** dei due bit vale `1` | `6 \| 3` (`110₂ \| 011₂` = `111₂`) → `7` |
+| **`^`** | **XOR bit a bit** | Imposta il bit a `1` se i due bit sono **diversi** tra loro | `6 ^ 3` (`110₂ ^ 011₂` = `101₂`) → `5` |
+| **`~`** | **NOT bit a bit** | Inverte ogni singolo bit (complemento a 1; in complemento a 2 equivale a `-$x - 1`) | `~5` → `-6` |
+| **`<<`** | **Shift a sinistra** | Sposta i bit verso sinistra di `n` posizioni (equivale a moltiplicare per $2^n$) | `3 << 1` (`011₂` → `110₂`) → `6` |
+| **`>>`** | **Shift a destra** | Sposta i bit verso destra di `n` posizioni (equivale a dividere interamente per $2^n$) | `6 >> 1` (`110₂` → `011₂`) → `3` |
+
+#### 4. Operatori di confronto (base per `if` e `while`)
+Confrontano due valori e restituiscono un booleano (`true` o `false`), oppure `-1`/`0`/`1` con `<=>`:
+
+| Operatore | Nome | Spiegazione | Esempio e risultato |
+| :--- | :--- | :--- | :--- |
+| **`===`** | Identico | Vero se **valore e tipo** sono uguali (sempre consigliato) | `"5" === 5` → `false` |
+| **`!==`** | Non identico | Vero se **valore o tipo** sono diversi (sempre consigliato) | `"5" !== 5` → `true` |
+| **`==`** | Uguale debole | Confronta convertendo automaticamente i tipi (*da evitare*) | `"5" == 5` → `true` |
+| **`!=`** | Diverso debole | Negazione di `==` con conversione automatica (*da evitare*) | `"5" != 5` → `false` |
+| **`<`** | Minore | Vero se il primo operando è strettamente minore del secondo | `3 < 5` → `true` |
+| **`<=`** | Minore o uguale | Vero se il primo è minore oppure uguale al secondo | `5 <= 5` → `true` |
+| **`>`** | Maggiore | Vero se il primo operando è strettamente maggiore del secondo | `10 > 5` → `true` |
+| **`>=`** | Maggiore o uguale | Vero se il primo è maggiore oppure uguale al secondo | `120 >= 100` → `true` |
+| **`<=>`** | *Spaceship* | Restituisce `-1` (`$a < $b`), `0` (`$a == $b`), `1` (`$a > $b`) | `10 <=> 20` → `-1` |
+| **`??`** | *Null coalescing* | Restituisce il valore a sinistra se esiste e non è `null`, altrimenti il default a destra | `$_GET['citta'] ?? 'Catania'` |
 
 ### 3.4 Strutture di selezione e cicli
 ```php
